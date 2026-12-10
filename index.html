@@ -6,7 +6,7 @@
   <title>MY SEVEN OCEAN LLC — Authorized Brand Distributor &amp; Wholesale Partner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter+Tight:wght@500;600;700&family=Pacifico&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-top: #f0faff;
@@ -34,7 +34,7 @@
 
     body {
       width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       overflow-y: auto;
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       color: var(--text-dark);
@@ -119,12 +119,24 @@
     }
 
     .top-nav.is-scrolled {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(14, 165, 233, 0.16);
-      box-shadow: 0 8px 24px rgba(7, 36, 56, 0.08);
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 1px solid transparent;
+      box-shadow: none;
       padding: 14px 56px;
+    }
+
+    .top-nav.is-scrolled .nav-link {
+      color: var(--text-dark);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+    }
+
+    .top-nav.is-scrolled .nav-pill-btn {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-color: rgba(14, 165, 233, 0.25);
     }
 
     /* While over intro water sequence (transparent state) */
@@ -415,6 +427,350 @@
     /* ============================================================
        SECTION 1: HERO & HORIZONTAL PRODUCT LINEUP WITH SPOTLIGHT
        ============================================================ */
+    /* ============================================================
+       SECTION 1: HELIX RIBBON HERO (LIGHT OCEAN THEME)
+       ============================================================ */
+    .hrh-root {
+      position: relative;
+      width: 100%;
+      height: calc(100svh * 6);
+      isolation: isolate;
+      z-index: 25;
+      --hrh-bg: #eef9ff;
+      --hrh-fg: #092133;
+      --hrh-muted: #4e6d83;
+      --hrh-accent: #0284c7;
+      --hrh-cyan: #06b6d4;
+    }
+
+    .hrh-root img {
+      max-width: none;
+      display: block;
+    }
+
+    .hrh-root .hrh-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      contain: layout style;
+      color: var(--hrh-fg);
+      background: transparent;
+      --hrh-g: clamp(16px, 2.2vw, 32px);
+      font-family: 'Inter Tight', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .hrh-stage .hrh-grid,
+    .hrh-stage .hrh-nav,
+    .hrh-stage .hrh-view,
+    .hrh-stage .hrh-foot,
+    .hrh-stage .hrh-count {
+      transition: opacity 0.45s ease;
+    }
+
+    .hrh-stage.detail-active .hrh-grid,
+    .hrh-stage.detail-active .hrh-nav,
+    .hrh-stage.detail-active .hrh-view,
+    .hrh-stage.detail-active .hrh-foot,
+    .hrh-stage.detail-active .hrh-count {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .hrh-stage .showcase-layer {
+      z-index: 30;
+    }
+
+    .hrh-view {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      perspective-origin: 50% 50%;
+    }
+
+    .hrh-scene {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .hrh-screw,
+    .hrh-group {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hrh-slice {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      background-color: transparent;
+      background-repeat: no-repeat;
+      backface-visibility: hidden;
+    }
+
+    .hrh-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.005em;
+      text-transform: uppercase;
+      color: var(--hrh-fg);
+      will-change: transform, opacity;
+    }
+
+    .hrh-line--accent {
+      color: var(--hrh-accent);
+    }
+
+    .hrh-line--accent .hrh-ch {
+      background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hrh-ch {
+      display: inline-block;
+    }
+
+    .hrh-port {
+      position: absolute;
+      left: 0;
+      top: 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #ffffff 0%, #e0f5fe 100%);
+      border: 1px solid rgba(2, 132, 199, 0.16);
+      border-radius: 6px;
+      box-shadow: 0 22px 48px rgba(7, 36, 56, 0.12);
+    }
+
+    .hrh-root:not([data-ready="true"]) .hrh-view,
+    .hrh-root:not([data-ready="true"]) .hrh-count,
+    .hrh-root:not([data-ready="true"]) .hrh-fade {
+      visibility: hidden;
+    }
+
+    .hrh-root[data-entered="true"] .hrh-ch {
+      animation: hrh-rise 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+    }
+
+    .hrh-root[data-entered="true"] .hrh-port {
+      animation: hrh-port 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) 0.32s both;
+    }
+
+    .hrh-port img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hrh-root[data-entered="true"] .hrh-fade {
+      animation: hrh-fade 0.7s ease-out 0.55s both;
+    }
+
+    .hrh-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 72px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--hrh-g) * 0.52) var(--hrh-g);
+      background: transparent;
+      border-top: 1px solid rgba(2, 132, 199, 0.12);
+      border-bottom: 1px solid rgba(2, 132, 199, 0.12);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--hrh-fg);
+    }
+
+    .hrh-nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .hrh-nav a:hover {
+      color: var(--hrh-accent);
+    }
+
+    .hrh-links {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.75em;
+      white-space: nowrap;
+    }
+
+    .hrh-links span {
+      opacity: 0.35;
+    }
+
+    .hrh-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: var(--hrh-g);
+    }
+
+    .hrh-bio {
+      margin: 0;
+      max-width: 28em;
+      font-size: clamp(14px, 1.25vw, 18px);
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--hrh-muted);
+    }
+
+    .hrh-hint {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--hrh-accent);
+    }
+
+    .hrh-count {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 3;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--hrh-accent);
+    }
+
+    .hrh-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hrh-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .hrh-card-img {
+      position: relative;
+      overflow: visible;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .hrh-card:hover .hrh-card-img {
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .hrh-card-img img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      filter: drop-shadow(0 16px 26px rgba(7, 36, 56, 0.14));
+      transition: transform 0.4s var(--ease-water), filter 0.4s ease;
+    }
+
+    .hrh-card:hover .hrh-card-img img {
+      transform: translateY(-6px) scale(1.06);
+      filter: drop-shadow(0 24px 34px rgba(2, 132, 199, 0.22));
+    }
+
+    .hrh-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: var(--hrh-fg);
+    }
+
+    .hrh-cap-sub {
+      color: var(--hrh-accent);
+      white-space: nowrap;
+    }
+
+    @keyframes hrh-rise {
+      from { transform: translateY(60%); filter: blur(12px); opacity: 0; }
+      60% { opacity: 1; }
+      to { transform: none; filter: blur(0); opacity: 1; }
+    }
+
+    @keyframes hrh-port {
+      from { clip-path: inset(0 0 100% 0); filter: blur(8px); }
+      to { clip-path: inset(0 0 0 0); filter: blur(0); }
+    }
+
+    @keyframes hrh-fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 719px) {
+      .hrh-links { display: none; }
+      .hrh-nav { top: 64px; font-size: 11px; }
+      .hrh-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hrh-root[data-entered="true"] .hrh-ch,
+      .hrh-root[data-entered="true"] .hrh-port,
+      .hrh-root[data-entered="true"] .hrh-fade {
+        animation: none;
+      }
+    }
+
     .section-hero-showcase {
       position: relative;
       width: 100vw;
@@ -1043,6 +1399,394 @@
     }
 
     /* ============================================================
+       SECTION 2 (3RD VISIBLE): COLOUR WASH SERVICES SLIDER
+       Amazon USA · Authorized Wholesale · Direct Brand Distribution
+       ============================================================ */
+    .cw-section {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 36rem;
+      touch-action: pan-y;
+      overflow: hidden;
+      z-index: 26;
+      user-select: none;
+      color: #e0f5fe;
+      transition: color 1s cubic-bezier(0.76, 0, 0.24, 1);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+
+    .cw-bg-base,
+    .cw-bg-wash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .cw-word-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 31%;
+      transform: translateY(-50%);
+      display: grid;
+      justify-items: center;
+      padding: 0.12em 0;
+      font-size: clamp(3.5rem, 22vw, 21rem);
+      line-height: 0.82;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      clip-path: inset(0 -50vw);
+      pointer-events: none;
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @media (min-width: 640px) {
+      .cw-word-wrap {
+        top: 50%;
+        font-size: clamp(5rem, 20vw, 22rem);
+      }
+    }
+
+    .cw-word-row {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+    }
+
+    .cw-word-ch {
+      display: inline-block;
+    }
+
+    .cw-photo-shell {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 56vw;
+      transform: translate(-50%, -50%);
+      perspective: 1200px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .cw-photo-shell {
+        top: 50%;
+        transform: translate(-50%, -54%);
+        width: clamp(220px, 24vw, 370px);
+      }
+    }
+
+    .cw-card-tilt {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .cw-photo-frame {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 42px 84px -32px rgba(0, 0, 0, 0.48);
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      background:
+        radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, currentColor 14%, transparent), transparent 60%),
+        color-mix(in srgb, currentColor 7%, rgba(5, 22, 36, 0.72));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: clamp(20px, 2.4vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .cw-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    }
+
+    .cw-card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .cw-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      flex-shrink: 0;
+    }
+
+    .cw-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: auto 0;
+      padding: 12px 0;
+    }
+
+    .cw-card-metric-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .cw-card-metric {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .cw-card-metric-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .cw-card-heading {
+      font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .cw-card-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cw-card-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: clamp(12px, 0.95vw, 13.5px);
+      line-height: 1.4;
+      opacity: 0.88;
+    }
+
+    .cw-card-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.78;
+    }
+
+    .cw-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.76;
+    }
+
+    .cw-card-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cw-card-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .cw-ui {
+      position: absolute;
+      left: 5vw;
+      right: 5vw;
+      bottom: 5vh;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .cw-ui-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cw-meta {
+      max-width: 34rem;
+    }
+
+    .cw-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-bottom: 8px;
+    }
+
+    .cw-swap {
+      display: grid;
+    }
+
+    .cw-swap-cell {
+      grid-area: 1 / 1;
+    }
+
+    .cw-swap-mask {
+      display: inline-block;
+      padding: 0.15em 0;
+      clip-path: inset(0 -0.3em);
+    }
+
+    .cw-swap-inner {
+      display: inline-block;
+    }
+
+    .cw-title {
+      font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .cw-caption {
+      margin-top: 6px;
+      font-size: 15px;
+      line-height: 1.45;
+      opacity: 0.88;
+    }
+
+    .cw-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cw-btn {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      border-color: color-mix(in srgb, currentColor 38%, transparent);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cw-btn:hover {
+      background: color-mix(in srgb, currentColor 15%, transparent);
+    }
+
+    .cw-btn:active {
+      transform: scale(0.94);
+    }
+
+    .cw-progress-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cw-track {
+      position: relative;
+      height: 1px;
+      flex: 1;
+      background: color-mix(in srgb, currentColor 25%, transparent);
+    }
+
+    .cw-line {
+      position: absolute;
+      inset: 0;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: currentColor;
+    }
+
+    .cw-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes wash-from-right {
+      from { clip-path: ellipse(0% 75% at 100% 50%); }
+      to { clip-path: ellipse(150% 150% at 100% 50%); }
+    }
+
+    @keyframes wash-from-left {
+      from { clip-path: ellipse(0% 75% at 0% 50%); }
+      to { clip-path: ellipse(150% 150% at 0% 50%); }
+    }
+
+    @keyframes wash-up {
+      from { transform: translateY(calc(var(--dir) * 170%)); }
+      to { transform: none; }
+    }
+
+    @keyframes wash-down {
+      from { transform: none; }
+      to { transform: translateY(calc(var(--dir) * -170%)); }
+    }
+
+    @keyframes wash-card-in {
+      from { transform: translate3d(calc(var(--dir) * (50vw + 120%)), 8vh, 0) rotate(calc(var(--dir) * 16deg)); }
+      to { transform: none; }
+    }
+
+    @keyframes wash-card-out {
+      from { transform: none; }
+      to { transform: translate3d(calc(var(--dir) * (-50vw - 120%)), 8vh, 0) rotate(calc(var(--dir) * -16deg)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wash-move { animation: none !important; }
+      .wash-leave { display: none !important; }
+    }
+
+    /* ============================================================
        SECTION 2: SCROLL-DRIVEN 3D KINETIC DECK
        ============================================================ */
     .scroll-track-container {
@@ -1336,6 +2080,111 @@
     .deck-marquee div:hover {
       color: var(--ocean-primary);
       transform: translateY(-1px);
+    }
+
+    /* Testimonial cards inside Section 3 3D Scroll Tunnel */
+    .tunnel .item.tcard {
+      width: 248px;
+      height: 224px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 250, 255, 0.92) 100%);
+      border: 1px solid rgba(14, 165, 233, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 20px 44px rgba(7, 36, 56, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      cursor: default;
+      text-align: left;
+    }
+    .tcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tcard-stars {
+      color: #f59e0b;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      line-height: 1;
+    }
+    .tcard-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.10);
+      color: var(--tile-color, #0284c7);
+      white-space: nowrap;
+    }
+    .tcard-quote {
+      font-size: 12.2px;
+      line-height: 1.48;
+      font-weight: 500;
+      color: #092133;
+      margin: 10px 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tcard-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(14, 165, 233, 0.14);
+    }
+    .tcard-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--tile-color, #0284c7), #06b6d4);
+      flex-shrink: 0;
+    }
+    .tcard-meta {
+      min-width: 0;
+    }
+    .tcard-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #072438;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tcard-role {
+      font-size: 10px;
+      font-weight: 600;
+      color: #4e6d83;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 768px) {
+      .tunnel .item.tcard {
+        width: 178px;
+        height: 186px;
+        padding: 12px 13px;
+      }
+      .tcard-quote {
+        font-size: 10.5px;
+        -webkit-line-clamp: 3;
+        margin: 6px 0;
+      }
+      .tcard-avatar { width: 24px; height: 24px; font-size: 9.5px; }
+      .tcard-name { font-size: 10.5px; }
+      .tcard-role { font-size: 9px; }
     }
 
     /* ============================================================
@@ -1873,7 +2722,456 @@
     }
 
     /* ============================================================
-       LUXURY OCEANIC FOOTER (Vibezero Aesthetic & Giant Watermark)
+       FUZZY GAZE OCEAN FOOTER (MY SEVEN OCEAN THEME & DETAILS)
+       ============================================================ */
+    .fgf-root {
+      position: relative;
+      z-index: 30;
+      isolation: isolate;
+      overflow: hidden;
+      container-type: inline-size;
+      box-sizing: border-box;
+      width: 100%;
+      background: var(--fgf-bg, #84c8f5);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 20px;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .fgf-root *, .fgf-root *::before, .fgf-root *::after { box-sizing: border-box; }
+    .fgf-in {
+      display: flex;
+      flex-direction: column;
+      min-height: inherit;
+      padding: 64px 44px 36px;
+    }
+    .fgf-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+    .fgf-art, .fgf-gap {
+      --fgf-w: calc(max(100cqw, 640px) * 1.006);
+      --fgf-a: calc(var(--fgf-w) / 1.5);
+    }
+    .fgf-art {
+      --fgf-top: max(26%, calc(290px - (100cqw - 1024px) * 0.4));
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: max(var(--fgf-top), calc(100% - var(--fgf-a) * (1 - var(--fgf-crown))));
+      height: min(var(--fgf-a), calc((100% - 96px - var(--fgf-top)) / (var(--fgf-chin) - var(--fgf-crown))));
+      aspect-ratio: 3 / 2;
+      transform: translate(calc(-50% + var(--fgf-shift) * 100%), calc(var(--fgf-crown) * -100%));
+      pointer-events: none;
+      user-select: none;
+    }
+    .fgf-img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%), linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent, #000 9%), linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      mask-composite: intersect;
+    }
+    .fgf-eye {
+      --fgf-lid: 47%;
+      position: absolute;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .fgf-art[data-ready] .fgf-eye { opacity: 1; }
+    .fgf-rim {
+      position: absolute;
+      left: -113%;
+      top: 0;
+      width: 326%;
+      height: 326%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(186, 230, 253, 0) 98.1%, rgba(186, 230, 253, 0.55) 98.5%, rgba(125, 211, 252, 0.38) 100%);
+      transform: translateY(calc((var(--fgf-lid) - 3%) / 3.26));
+    }
+    .fgf-ball {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 46% 38%, #ffffff 0, #f8fdff 42%, #e6f5fd 66%, #bae2f8 86%, #8cccf2 100%);
+      clip-path: circle(160% at 50% calc(var(--fgf-lid) + 160%));
+    }
+    .fgf-pupil {
+      position: absolute;
+      left: 26.5%;
+      top: 26.5%;
+      width: 47%;
+      height: 47%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, #0c2438 0, #04101c 70%);
+      transform: translate(0%, 14%);
+    }
+    .fgf-shade {
+      position: absolute;
+      left: -110%;
+      top: 0;
+      width: 320%;
+      height: 320%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(2, 102, 168, 0) 92%, rgba(2, 102, 168, 0.12) 95.4%, rgba(7, 78, 134, 0.32) 98.6%, rgba(6, 56, 98, 0.58) 100%);
+      transform: translateY(calc(var(--fgf-lid) / 3.2));
+    }
+    .fgf-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: start;
+    }
+    .fgf-nav {
+      display: flex;
+      grid-row: 1;
+      gap: clamp(20px, 3cqw, 44px);
+    }
+    .fgf-nav-a { grid-column: 1; justify-self: start; }
+    .fgf-nav-b { grid-column: 3; justify-self: end; }
+    .fgf-col { min-width: clamp(128px, 11.5cqw, 168px); }
+    .fgf-col:last-child { min-width: 0; }
+    .fgf-head {
+      margin: 0 0 24px;
+      font-family: 'Anton', 'Space Grotesk', Impact, sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 22px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #072438;
+      white-space: nowrap;
+    }
+    .fgf-list {
+      display: grid;
+      row-gap: 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .fgf-list li { display: block; margin: 0; padding: 0; }
+    .fgf-link {
+      position: relative;
+      display: inline-block;
+      color: rgba(7, 36, 56, 0.84);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      outline: none;
+      transition: color 0.2s ease;
+    }
+    .fgf-link::after, .fgf-mail::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1.5px;
+      border-radius: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+      transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .fgf-link:focus-visible, .fgf-mail:focus-visible { color: #ffffff; }
+    .fgf-link:focus-visible::after, .fgf-mail:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }
+    .fgf-logo {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      display: block;
+      margin-top: -12px;
+      padding: 0 14px;
+      color: #ffffff;
+      text-decoration: none;
+      outline: none;
+      border-radius: 12px;
+      text-shadow: 0 4px 20px rgba(7, 36, 56, 0.18);
+    }
+    .fgf-logo:focus-visible, .fgf-link:focus-visible, .fgf-mail:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 6px;
+    }
+    .fgf-word {
+      display: block;
+      font-family: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
+      font-size: clamp(36px, 3.8cqw, 56px);
+      font-weight: 400;
+      line-height: 1.12;
+      white-space: nowrap;
+    }
+    .fgf-gap { flex: 1 0 auto; min-height: 200px; }
+    .fgf-bottom-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .fgf-mail {
+      position: relative;
+      align-self: center;
+      max-width: 100%;
+      font-family: 'Anton', 'Space Grotesk', Impact, sans-serif;
+      font-size: clamp(19px, 4.4cqw, 30px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      color: #ffffff;
+      text-shadow: 0 2px 16px rgba(7, 36, 56, 0.34);
+    }
+    .fgf-mail::after { bottom: -9px; height: 2px; }
+    .fgf-copy {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 10px rgba(7, 36, 56, 0.3);
+      text-align: center;
+    }
+    @media (hover: hover) {
+      .fgf-link:hover { color: #ffffff; }
+      .fgf-mail:hover { color: #f0faff; }
+      .fgf-link:hover::after, .fgf-mail:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+    }
+    @container (max-width: 959px) {
+      .fgf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; row-gap: 40px; }
+      .fgf-logo { grid-column: 1 / -1; grid-row: 1; margin-top: -8px; }
+      .fgf-nav { grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; justify-self: stretch; }
+      .fgf-nav-a { grid-column: 1; }
+      .fgf-nav-b { grid-column: 2; }
+      .fgf-col, .fgf-col:last-child { min-width: 0; }
+      .fgf-gap { min-height: calc(var(--fgf-a) * (1 - var(--fgf-crown)) - 30px); }
+    }
+    @container (max-width: 599px) {
+      .fgf-in { padding: 44px 24px 30px; }
+      .fgf-top { row-gap: 32px; }
+      .fgf-nav-a, .fgf-nav-b { grid-column: 1 / -1; }
+      .fgf-nav-b { grid-row: 3; }
+      .fgf-head { margin-bottom: 18px; }
+      .fgf-list { row-gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fgf-link, .fgf-link::after, .fgf-mail::after, .fgf-eye { transition: none; }
+    }
+
+    /* ============================================================
+       GLOBAL RESPONSIVE POLISH (ALL ANIMATED SECTIONS & NAVBAR)
+       ============================================================ */
+    @media (max-width: 1120px) {
+      .top-nav,
+      .top-nav.is-scrolled {
+        padding: 14px 28px;
+      }
+      .nav-group {
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .top-nav,
+      .top-nav.is-scrolled {
+        padding: 12px 18px;
+        grid-template-columns: auto 1fr auto;
+      }
+      .nav-group:not(.right) {
+        gap: 12px;
+      }
+      .nav-link {
+        font-size: 11.5px;
+      }
+      .nav-pill-btn {
+        padding: 6px 11px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .top-nav,
+      .top-nav.is-scrolled {
+        padding: 10px 14px;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+      }
+      .nav-group:not(.right) {
+        display: none;
+      }
+      .top-nav .brand-logo {
+        justify-self: start;
+        width: 38px;
+        height: 38px;
+      }
+      .nav-group.right {
+        grid-column: 3;
+        gap: 8px;
+      }
+      .nav-pill-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+
+      /* Helix Ribbon + Detail View on Mobile */
+      .hrh-nav {
+        top: 58px;
+        padding: 8px 14px;
+        font-size: 10px;
+      }
+      .hrh-foot {
+        padding: 14px;
+        gap: 8px;
+      }
+      .hrh-bio {
+        font-size: 12.5px;
+        max-width: 100%;
+      }
+      .hrh-cap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        font-size: 10px;
+      }
+      .hrh-stage.detail-active .showcase-layer {
+        overflow-y: auto;
+        padding: 72px 16px 84px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 16px;
+      }
+      .hrh-stage.detail-active .hero-product-stage {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: min(220px, 58vw) !important;
+        height: min(220px, 58vw) !important;
+        flex-shrink: 0;
+      }
+      .hrh-stage.detail-active .detail-panel {
+        position: relative !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 440px !important;
+        padding: 20px 18px !important;
+      }
+      .hrh-stage.detail-active .peek-prev-product {
+        display: none !important;
+      }
+
+      /* ColourWash Services Slider on Mobile */
+      .cw-section {
+        min-height: 100svh;
+      }
+      .cw-word-wrap {
+        top: 19%;
+        font-size: clamp(2.8rem, 18vw, 6.5rem);
+      }
+      .cw-photo-shell {
+        top: 44%;
+        width: min(84vw, 330px);
+        transform: translate(-50%, -50%);
+      }
+      .cw-card-tilt {
+        aspect-ratio: 4 / 4.4;
+      }
+      .cw-photo-frame {
+        padding: 18px 18px;
+      }
+      .cw-card-metric {
+        font-size: 1.95rem;
+      }
+      .cw-card-heading {
+        font-size: 1rem;
+      }
+      .cw-card-list {
+        gap: 6px;
+      }
+      .cw-card-list li {
+        font-size: 11.5px;
+      }
+      .cw-ui {
+        left: 16px;
+        right: 16px;
+        bottom: 18px;
+      }
+      .cw-ui-row {
+        gap: 12px;
+      }
+      .cw-title {
+        font-size: 1.25rem;
+      }
+      .cw-caption {
+        font-size: 12.5px;
+        line-height: 1.38;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .cw-btn {
+        width: 42px;
+        height: 42px;
+      }
+      .cw-progress-row {
+        margin-top: 14px;
+      }
+
+      /* Section 3 3D Testimonials Tunnel Header on Mobile */
+      .gallery-center-headline {
+        top: 66px !important;
+        width: 92vw !important;
+      }
+      .gallery-title-main {
+        font-size: clamp(1.5rem, 6.5vw, 2.2rem) !important;
+      }
+      .gallery-subtitle {
+        font-size: 12.5px !important;
+      }
+
+      /* FuzzyGazeFooter Mobile Fit */
+      .fgf-mail {
+        font-size: clamp(14px, 4.3vw, 22px);
+      }
+      .fgf-word {
+        font-size: clamp(32px, 9vw, 48px);
+      }
+    }
+
+    @media (max-height: 760px) and (min-width: 681px) {
+      .cw-photo-shell {
+        width: clamp(230px, 23vw, 315px);
+        top: 46%;
+      }
+      .cw-photo-frame {
+        padding: 18px 20px;
+      }
+      .cw-ui {
+        bottom: 22px;
+      }
+    }
+
+    /* ============================================================
+       LUXURY OCEANIC FOOTER (LEGACY)
        ============================================================ */
     .site-footer {
       position: relative;
@@ -2901,111 +4199,141 @@
   </section>
 
   <!-- ============================================================
-       SECTION 1: HERO & HORIZONTAL PRODUCT LINEUP WITH SPOTLIGHT
+       SECTION 1: HELIX RIBBON HERO — PRODUCTS & WHOLESALE SERVICES
        ============================================================ -->
-  <section class="section-hero-showcase" id="sectionShowcase">
-    <div class="water-ripples">
-      <div class="ripple-ring r1"></div>
-      <div class="ripple-ring r2"></div>
-    </div>
-
-    <div class="hero-header" id="heroHeader">
-      <h1>Premier Brand<br /><span>Distribution Partner</span></h1>
-      <p>
-        Authorized wholesale distribution, direct manufacturer sourcing, and strategic marketplace
-        growth for leading skincare, beauty, and personal care brands.
-      </p>
-    </div>
-
-    <div class="carousel-viewport" id="carouselViewport">
-      <div class="carousel-track" id="carouselTrack"></div>
-    </div>
-
-    <a href="#sectionDeckTrigger" class="scroll-down-cue" id="scrollDownCue">
-      <span>Scroll Down to Featured Lineup</span>
-      <span>&darr;</span>
-    </a>
-
-    <div class="showcase-layer" id="showcaseLayer">
-      <div class="peek-prev-product" id="peekPrevProduct" title="Switch to previous product">
-        <img id="peekPrevImg" src="" alt="Previous Product" />
+  <section class="hrh-root" id="sectionShowcase" aria-label="Authorized Products — My Seven Ocean LLC">
+    <div class="hrh-stage section-hero-showcase" id="hrhStage">
+      <div class="water-ripples" aria-hidden="true">
+        <div class="ripple-ring r1"></div>
+        <div class="ripple-ring r2"></div>
       </div>
 
-      <div class="hero-product-stage" id="heroProductStage"></div>
+      <div class="hrh-view" id="hrhView">
+        <div class="hrh-scene">
+          <h1 class="hrh-line" id="hrhL1" style="margin:0" aria-label="Authorized Products"></h1>
+          <div class="hrh-port" id="hrhPort">
+            <img src="images/luxury_oceanic_perfume_1793454482906.webp" alt="My Seven Ocean Authorized Brand Distribution" width="480" height="600" draggable="false" />
+          </div>
+          <div class="hrh-line hrh-line--accent" id="hrhL2" aria-hidden="true"></div>
+          <div class="hrh-group" id="hrhGroup" aria-hidden="true" style="visibility:hidden">
+            <div class="hrh-screw" id="hrhScrew"></div>
+          </div>
+        </div>
+      </div>
 
-      <div class="detail-panel" id="detailPanel">
-        <button class="detail-close-btn" id="detailCloseBtn" aria-label="Cancel and return to products" title="Cancel & Return">
-          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-          <span>Cancel</span>
-        </button>
+      <div class="hrh-count" id="hrhCount">
+        <span class="hrh-fade" style="display:block">( 12 AUTHORIZED SKUS )</span>
+      </div>
 
-        <h2 class="detail-brand-title detail-anim-item d1" id="detailBrand"></h2>
-        <div class="detail-variant-name detail-anim-item d1" id="detailVariant"></div>
-        <div class="detail-price detail-anim-item d2" id="detailPrice"></div>
+      <div class="hrh-grid" id="hrhGrid"></div>
 
-        <div class="product-swatches detail-anim-item d3" id="productSwatches"></div>
+      <div class="hrh-foot" id="hrhFoot">
+        <p class="hrh-bio hrh-fade">
+          Authorized wholesale distribution, direct manufacturer sourcing, and strategic marketplace growth for leading skincare, beauty, and personal care brands.
+        </p>
+        <span class="hrh-hint hrh-fade">Scroll down &darr;</span>
+      </div>
 
-        <p class="detail-description detail-anim-item d4" id="detailDesc"></p>
+      <div class="hrh-nav hrh-fade" aria-label="Wholesale Highlights">
+        <a href="#sectionShowcase">PREMIER BRAND PARTNER</a>
+        <div class="hrh-links">
+          <a href="#sectionShowcase">Products</a>
+          <span aria-hidden="true">/</span>
+          <a href="#sectionDeckTrigger">Wholesale Lineup</a>
+          <span aria-hidden="true">/</span>
+          <a href="#sectionGalleryTrigger">Amazon USA</a>
+          <span aria-hidden="true">/</span>
+          <a href="#sectionFaq">MAP Compliance</a>
+        </div>
+        <a href="mailto:info@mysevenoceanllc.com">Wholesale Quote &rarr;</a>
+      </div>
 
-        <div class="action-row detail-anim-item d5">
-          <button class="buy-now-btn" id="buyNowBtn">Add to Wholesale Order</button>
-          <button class="back-lineup-btn" id="backLineupBtn">&larr; Back to All Products</button>
+      <!-- Product Detail Spotlight Overlay (Original Detail View) -->
+      <div class="showcase-layer" id="showcaseLayer">
+        <div class="peek-prev-product" id="peekPrevProduct" title="Switch to previous product">
+          <img id="peekPrevImg" src="" alt="Previous Product" />
         </div>
 
-        <p class="shipping-note detail-anim-item d5">
-          100% authentic manufacturer-direct inventory with climate-controlled warehousing and priority wholesale fulfillment.
-        </p>
-      </div>
+        <div class="hero-product-stage" id="heroProductStage"></div>
 
-      <div class="mini-product-dock" id="miniProductDock"></div>
+        <div class="detail-panel" id="detailPanel">
+          <button class="detail-close-btn" id="detailCloseBtn" aria-label="Cancel and return to products" title="Cancel & Return">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Cancel</span>
+          </button>
+
+          <h2 class="detail-brand-title detail-anim-item d1" id="detailBrand"></h2>
+          <div class="detail-variant-name detail-anim-item d1" id="detailVariant"></div>
+          <div class="detail-price detail-anim-item d2" id="detailPrice"></div>
+
+          <div class="product-swatches detail-anim-item d3" id="productSwatches"></div>
+
+          <p class="detail-description detail-anim-item d4" id="detailDesc"></p>
+
+          <div class="action-row detail-anim-item d5">
+            <button class="buy-now-btn" id="buyNowBtn">Add to Wholesale Order</button>
+            <button class="back-lineup-btn" id="backLineupBtn">&larr; Back to All Products</button>
+          </div>
+
+          <p class="shipping-note detail-anim-item d5">
+            100% authentic manufacturer-direct inventory with climate-controlled warehousing and priority wholesale fulfillment.
+          </p>
+        </div>
+
+        <div class="mini-product-dock" id="miniProductDock"></div>
+      </div>
     </div>
   </section>
 
   <!-- ============================================================
-       SECTION 2: FEATURED WHOLESALE LINEUP
+       SECTION 2 (3RD VISIBLE): COLOUR WASH SERVICES SLIDER
+       Amazon USA · Authorized Wholesale · Direct Brand Distribution
        ============================================================ -->
-  <div class="scroll-track-container" id="sectionDeckTrigger">
-    <div class="deck-sticky-stage">
-      <div class="deck-header-wrap">
-        <div class="deck-eyebrow">🌊 Authorized Wholesale Lineup</div>
-        <h2 class="deck-title">Scaling great brands, <span>every day</span></h2>
-        <p class="deck-subtitle">
-          We build durable, high-volume wholesale partnerships with established consumer brands—ensuring
-          consistent stock availability, strict MAP compliance, and reliable multi-channel fulfillment.
-        </p>
+  <section class="cw-section" id="sectionDeckTrigger" aria-roledescription="carousel" aria-label="Wholesale, Distribution & Amazon USA Services">
+    <div class="cw-bg-base" id="cwBgBase" aria-hidden="true"></div>
+    <div class="cw-bg-wash" id="cwBgWash" aria-hidden="true"></div>
 
-        <div class="scroll-morph-pill">
-          <span id="scrollStateLabel">Featured Brand Lineup</span>
-          <div class="scroll-meter-track">
-            <div class="scroll-meter-fill" id="scrollMeterFill"></div>
-          </div>
-          <span id="scrollPctLabel">0% Viewed</span>
+    <div class="cw-word-wrap" id="cwWordWrap" aria-hidden="true"></div>
+
+    <div class="cw-photo-shell">
+      <div class="cw-card-tilt" id="cwCardTilt"></div>
+    </div>
+
+    <div class="cw-ui">
+      <div class="cw-ui-row">
+        <div class="cw-meta">
+          <div class="cw-eyebrow">MY SEVEN OCEAN LLC &bull; CORE SERVICES</div>
+          <div class="cw-swap cw-title" id="cwTitleWrap"></div>
+          <div class="cw-swap cw-caption" id="cwCaptionWrap"></div>
+        </div>
+        <div class="cw-controls">
+          <button type="button" class="cw-btn" id="cwPrevBtn" aria-label="Previous service">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M11 4 6 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="cw-btn" id="cwNextBtn" aria-label="Next service">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="m7 4 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div class="deck-viewport-box">
-        <div class="kinetic-deck-anchor" id="deckAnchor">
-          <div class="deck-caustic-shadow" id="deckCausticShadow"></div>
+      <div class="cw-progress-row">
+        <div class="cw-swap" id="cwCountWrap"></div>
+        <div class="cw-track" aria-hidden="true">
+          <div class="cw-line" id="cwLine"></div>
         </div>
-      </div>
-
-      <div class="deck-bottom-cluster">
-        <div class="deck-status-text" id="deckActionHint">
-          ↓ Continue Scrolling to Explore Featured Wholesale SKUs
-        </div>
-
-        <div class="deck-marquee">
-          <div>50+ PARTNER BRANDS</div>
-          <div>100% MAP COMPLIANT</div>
-          <div>DIRECT BRAND SOURCING</div>
-          <div>MY SEVEN OCEAN LLC</div>
-        </div>
+        <span id="cwTotal">05</span>
       </div>
     </div>
-  </div>
+
+    <p class="cw-sr-only" id="cwLive" aria-live="polite"></p>
+  </section>
 
   <!-- ============================================================
        SECTION 3: 3D SCROLL TUNNEL DISTRIBUTION CATALOG
@@ -3018,17 +4346,17 @@
 
       <!-- Top Editorial Header (Separated cleanly above tunnel corridor) -->
       <div class="gallery-center-headline" id="galleryCenterHeadline">
-        <div class="gallery-spec-badge">✦ Verified Wholesale Portfolio</div>
-        <h2 class="gallery-title-main">My Seven Ocean <span>Distribution Catalog</span></h2>
+        <div class="gallery-spec-badge">✦ Verified Client &amp; Brand Reviews</div>
+        <h2 class="gallery-title-main">Trusted by <span>Global Partners</span></h2>
         <p class="gallery-subtitle">
-          Browse authentic skincare, beauty, and personal care formulations distributed by My Seven Ocean LLC.
+          Hear from brand owners, wholesale buyers, and marketplace leaders scaling across the USA with My Seven Ocean LLC.
         </p>
         <div class="gallery-scroll-pill">
-          <span>Active Catalog</span>
+          <span>Client Reviews</span>
           <div class="gallery-progress-bar">
             <div class="gallery-progress-fill" id="galleryProgressFill"></div>
           </div>
-          <span id="galleryPctLabel">0% Browsed</span>
+          <span id="galleryPctLabel">0% Viewed</span>
         </div>
       </div>
 
@@ -3036,95 +4364,6 @@
       <div class="tunnel" id="gallery3dSpace"></div>
     </section>
   </div>
-
-  <!-- ============================================================
-       OUR OWN BRANDS: EDITORIAL REVEAL (Giant Word-Mark + Clip-Path Unmask)
-       Featuring 100% Real Authentic Brands Distributed by My Seven Ocean
-       ============================================================ -->
-  <section class="own-brands-section" id="sectionOwnBrands">
-    <div class="container">
-      <div class="items">
-        <!-- LEFT column: 3 real brand items -->
-        <div class="items-col">
-          <div class="item item-side">
-            <div class="item-copy">
-              <div class="item-copy-wrapper"><p>Barker Wellness</p></div>
-              <div class="item-copy-wrapper"><p>(Mushroom Adaptogen)</p></div>
-            </div>
-            <div class="item-img"><img src="images/barker_wellness_clean.png" alt="Barker Wellness Gummies" /></div>
-          </div>
-          <div class="item item-side">
-            <div class="item-copy">
-              <div class="item-copy-wrapper"><p>HydraNate Sports</p></div>
-              <div class="item-copy-wrapper"><p>(Electrolyte Drink Mix)</p></div>
-            </div>
-            <div class="item-img"><img src="images/hydranate_electrolyte_clean.png" alt="Hydranate Electrolyte Drink Mix" /></div>
-          </div>
-          <div class="item item-side">
-            <div class="item-copy">
-              <div class="item-copy-wrapper"><p>Strutz® Sole Angel®</p></div>
-              <div class="item-copy-wrapper"><p>(Cushioned Arch Support)</p></div>
-            </div>
-            <div class="item-img"><img src="images/strutz_arch_support_clean.png" alt="Strutz Arch Support" /></div>
-          </div>
-        </div>
-
-        <!-- CENTER column: the flagship hero product (KAHI) -->
-        <div class="items-col">
-          <div class="item-main">
-            <div class="item-copy">
-              <div class="item-copy-wrapper"><p>KAHI Seoul Wrinkle Bounce</p></div>
-              <div class="item-copy-wrapper"><p>(Flagship Marine Multi Balm)</p></div>
-            </div>
-            <div class="item-img"><img src="images/kahi_multi_balm.png" alt="KAHI Seoul Multi Balm" /></div>
-          </div>
-        </div>
-
-        <!-- RIGHT column: 3 real brand items -->
-        <div class="items-col">
-          <div class="item item-side">
-            <div class="item-copy">
-              <div class="item-copy-wrapper"><p>Olive Gold 03®</p></div>
-              <div class="item-copy-wrapper"><p>(Super Oxygen Cream)</p></div>
-            </div>
-            <div class="item-img"><img src="images/olive_gold_03_balanced.png" alt="Olive Gold 03 Cream" /></div>
-          </div>
-          <div class="item item-side">
-            <div class="item-copy">
-              <div class="item-copy-wrapper"><p>OLAY Total Effects</p></div>
-              <div class="item-copy-wrapper"><p>(7-in-1 Foaming Cleanser)</p></div>
-            </div>
-            <div class="item-img"><img src="images/olay_cleanser.png" alt="OLAY Foaming Cleanser" /></div>
-          </div>
-          <div class="item item-side">
-            <div class="item-copy">
-              <div class="item-copy-wrapper"><p>Barker Wellness Co.</p></div>
-              <div class="item-copy-wrapper"><p>(Nighttime Sleep SKU)</p></div>
-            </div>
-            <div class="item-img"><img src="images/barker_wellness_clean.png" alt="Barker Wellness" /></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Giant Word-Mark Split Letter-by-Letter -->
-      <div class="header">
-        <div class="header-item header-item-1">
-          <div class="letter"><div class="letter-wrapper">S</div></div>
-          <div class="letter"><div class="letter-wrapper">E</div></div>
-          <div class="letter"><div class="letter-wrapper">V</div></div>
-          <div class="letter"><div class="letter-wrapper">E</div></div>
-          <div class="letter"><div class="letter-wrapper">N</div></div>
-        </div>
-        <div class="header-item header-item-2">
-          <div class="letter"><div class="letter-wrapper">O</div></div>
-          <div class="letter"><div class="letter-wrapper">C</div></div>
-          <div class="letter"><div class="letter-wrapper">E</div></div>
-          <div class="letter"><div class="letter-wrapper">A</div></div>
-          <div class="letter"><div class="letter-wrapper">N</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============================================================
        TESTIMONIALS (animated with GSAP)
@@ -3229,80 +4468,109 @@
   </section>
 
   <!-- ============================================================
-       FOOTER (Vibezero Aesthetic & Giant Watermark)
+       FOOTER: FUZZY GAZE OCEAN FOOTER (MY SEVEN OCEAN LLC)
        ============================================================ -->
-  <footer class="site-footer" id="siteFooter">
-    <div class="footer-container">
-      <div class="footer-main-grid">
-        <!-- Brand & Mission Column -->
-        <div class="footer-brand-col">
-          <div class="footer-brand">
-            <a href="#sectionShowcase" class="brand-logo" title="Back to Top">
-              <svg viewBox="0 0 24 24">
-                <path d="M2 13.5c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 3.5-2 5-1" />
-                <path d="M2 18c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 3.5-2 5-1" opacity="0.65" />
-                <path d="M12 3c2.2 3 3.5 5.2 3.5 7a3.5 3.5 0 1 1-7 0c0-1.8 1.3-4 3.5-7z" />
-              </svg>
-            </a>
-            <span>MY SEVEN OCEAN LLC</span>
-          </div>
+  <footer
+    class="fgf-root"
+    id="siteFooter"
+    style="min-height: 100svh; --fgf-bg: #84c8f5; --fgf-crown: 0.161; --fgf-chin: 0.5791; --fgf-shift: 0.0005;"
+  >
+    <svg class="fgf-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="fgfMistFilter" x="-30%" y="-70%" width="160%" height="240%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="2" seed="11" result="drift" />
+        <feDisplacementMap in="SourceGraphic" in2="drift" scale="0" xChannelSelector="R" yChannelSelector="G" result="moved" />
+        <feGaussianBlur in="moved" stdDeviation="0" result="soft" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="noise" />
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.05" result="grain" />
+        <feComposite in="soft" in2="grain" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="eroded" />
+        <feGaussianBlur in="eroded" stdDeviation="0.5" />
+      </filter>
+    </svg>
 
-          <p class="footer-brand-desc">
-            A US-based wholesale e-commerce enterprise specializing in direct brand partnerships, scalable distribution, and high-performance Amazon USA operations.
-          </p>
-
-          <div class="footer-socials">
-            <a href="https://www.amazon.com/s?me=A17NYJWJHAVEDT&marketplaceID=ATVPDKIKX0DER" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Amazon Storefront" title="Amazon Storefront">
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-            </a>
-            <a href="#" class="footer-social-btn" aria-label="X (Twitter)" title="X">
-              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="#" class="footer-social-btn" aria-label="Instagram" title="Instagram">
-              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="#" class="footer-social-btn" aria-label="YouTube" title="YouTube">
-              <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-          </div>
-
-          <p class="footer-copy-text">
-            &copy; 2026 MY SEVEN OCEAN LLC - All Rights Reserved
-          </p>
-        </div>
-
-        <!-- 3 Links Columns Matching Vibezero Structure -->
-        <div class="footer-links-grid">
-          <div class="footer-col">
-            <h4>Explore</h4>
-            <a href="#sectionShowcase">Products</a>
-            <a href="#sectionDeckTrigger">Collection</a>
-            <a href="#sectionGalleryTrigger">Catalog</a>
-            <a href="#sectionTestimonials">Partners</a>
-            <a href="about.html">About Us</a>
-            <a href="#sectionFaq">FAQs</a>
-          </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <span>Direct Brand Sourcing</span>
-            <span>Amazon USA Operations</span>
-            <span>MAP Compliance</span>
-            <span>Terms &amp; Distribution</span>
-            <span>Wholesale Inquiries</span>
-          </div>
-          <div class="footer-col">
-            <h4>Contact</h4>
-            <span>Representative: Huzaifa</span>
-            <a href="mailto:info@mysevenoceanllc.com" style="color:#38bdf8; font-weight:700;">info@mysevenoceanllc.com</a>
-            <span>Mon &ndash; Sat, 10am &ndash; 7pm EST</span>
-          </div>
-        </div>
-      </div>
+    <div class="fgf-art" id="fgfArt" aria-hidden="true">
+      <img
+        id="fgfImg"
+        class="fgf-img"
+        src="images/fgf-creature.webp"
+        srcset="images/fgf-creature-960.webp 960w, images/fgf-creature.webp 1536w"
+        sizes="max(100vw, 640px)"
+        width="1536"
+        height="1024"
+        alt=""
+        decoding="async"
+        draggable="false"
+      />
+      <span class="fgf-eye" style="left: 38.93%; top: 44.23%; width: 9.12%;">
+        <span class="fgf-rim"></span>
+        <span class="fgf-ball">
+          <span class="fgf-pupil"></span>
+          <span class="fgf-shade"></span>
+        </span>
+      </span>
+      <span class="fgf-eye" style="left: 51.85%; top: 44.23%; width: 9.12%;">
+        <span class="fgf-rim"></span>
+        <span class="fgf-ball">
+          <span class="fgf-pupil"></span>
+          <span class="fgf-shade"></span>
+        </span>
+      </span>
     </div>
 
-    <!-- Giant Watermark Brand Word across Bottom matching Vibezero Reference -->
-    <div class="footer-watermark-wrap" aria-hidden="true">
-      <span class="footer-watermark-text">MY SEVEN OCEAN</span>
+    <div class="fgf-in">
+      <div class="fgf-top">
+        <nav class="fgf-nav fgf-nav-a" aria-label="Footer">
+          <div class="fgf-col">
+            <h3 class="fgf-head">Explore</h3>
+            <ul class="fgf-list">
+              <li><a class="fgf-link" href="#sectionShowcase">Products</a></li>
+              <li><a class="fgf-link" href="#sectionDeckTrigger">Services</a></li>
+              <li><a class="fgf-link" href="#sectionGalleryTrigger">Catalog</a></li>
+              <li><a class="fgf-link" href="about.html">About Us</a></li>
+            </ul>
+          </div>
+          <div class="fgf-col">
+            <h3 class="fgf-head">Services</h3>
+            <ul class="fgf-list">
+              <li><a class="fgf-link" href="#sectionDeckTrigger">Amazon USA</a></li>
+              <li><a class="fgf-link" href="#sectionDeckTrigger">Wholesale B2B</a></li>
+              <li><a class="fgf-link" href="#sectionDeckTrigger">Direct Sourcing</a></li>
+              <li><a class="fgf-link" href="#sectionFaq">MAP Compliance</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <a class="fgf-logo" id="fgfLogoLink" href="#sectionIntroSequence" aria-label="My Seven Ocean">
+          <span class="fgf-word" id="fgfWord" aria-hidden="true">My Seven Ocean</span>
+        </a>
+
+        <nav class="fgf-nav fgf-nav-b" aria-label="Footer, more">
+          <div class="fgf-col">
+            <h3 class="fgf-head">Company</h3>
+            <ul class="fgf-list">
+              <li><a class="fgf-link" href="#sectionShowcase">Our Brands</a></li>
+              <li><a class="fgf-link" href="#sectionTestimonials">Partners</a></li>
+              <li><a class="fgf-link" href="#sectionFaq">FAQs</a></li>
+              <li><a class="fgf-link" href="about.html">Terms &amp; Supply</a></li>
+            </ul>
+          </div>
+          <div class="fgf-col">
+            <h3 class="fgf-head">Connect</h3>
+            <ul class="fgf-list">
+              <li><a class="fgf-link" href="mailto:info@mysevenoceanllc.com">Rep: Huzaifa</a></li>
+              <li><a class="fgf-link" href="mailto:info@mysevenoceanllc.com">Mon–Sat 10–7 EST</a></li>
+              <li><a class="fgf-link" href="https://www.amazon.com/s?me=A17NYJWJHAVEDT&marketplaceID=ATVPDKIKX0DER" target="_blank" rel="noopener noreferrer">Amazon Store</a></li>
+              <li><a class="fgf-link" href="mailto:info@mysevenoceanllc.com">Wholesale Quote</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="fgf-gap"></div>
+
+      <div class="fgf-bottom-meta">
+        <a class="fgf-mail" href="mailto:info@mysevenoceanllc.com">INFO@MYSEVENOCEANLLC.COM</a>
+        <div class="fgf-copy">&copy; 2026 MY SEVEN OCEAN LLC &mdash; ALL RIGHTS RESERVED</div>
+      </div>
     </div>
   </footer>
 
@@ -3861,12 +5129,11 @@
     initIntroCanvas();
 
     // =========================================================================
-    // 3. SECTION 1: HORIZONTAL SHOWCASE WITH SPOTLIGHT
+    // 3. SECTION 1: HELIX RIBBON HERO — PRODUCTS & WHOLESALE SERVICES
     // =========================================================================
     const sectionShowcase = document.getElementById('sectionShowcase');
+    const hrhStageEl = document.getElementById('hrhStage');
     const ambientDynamicAura = document.getElementById('ambientDynamicAura');
-    const carouselViewport = document.getElementById('carouselViewport');
-    const carouselTrack = document.getElementById('carouselTrack');
     const heroProductStage = document.getElementById('heroProductStage');
     const peekPrevProduct = document.getElementById('peekPrevProduct');
     const peekPrevImg = document.getElementById('peekPrevImg');
@@ -3879,34 +5146,17 @@
     const miniProductDock = document.getElementById('miniProductDock');
     const backLineupBtn = document.getElementById('backLineupBtn');
     const buyNowBtn = document.getElementById('buyNowBtn');
+    const detailCloseBtn = document.getElementById('detailCloseBtn');
 
     let activeIndex = null;
     let isAnimating = false;
     let currentActorEl = null;
 
-    function initShowcaseUI() {
-      carouselTrack.innerHTML = '';
+    function initDetailControls() {
+      if (!productSwatches || !miniProductDock) return;
       productSwatches.innerHTML = '';
       miniProductDock.innerHTML = '';
-
       SECTION1_PRODUCTS.forEach((product, index) => {
-        const slot = document.createElement('div');
-        slot.className = 'product-slot';
-        slot.dataset.index = index;
-        slot.innerHTML = `
-          <div class="slot-img-wrap">
-            <img class="slot-img" src="${product.image}" alt="${product.variant}" draggable="false" />
-          </div>
-          <div class="slot-caption">
-            <span>${product.shortName} &bull; ${product.price}</span>
-          </div>
-        `;
-        slot.addEventListener('click', () => {
-          if (hasDragged) return;
-          selectProductFromCarousel(index, slot);
-        });
-        carouselTrack.appendChild(slot);
-
         const swatch = document.createElement('button');
         swatch.className = 'swatch-btn';
         swatch.style.setProperty('--swatch-color', product.swatch);
@@ -3921,56 +5171,21 @@
         miniProductDock.appendChild(dockBtn);
       });
     }
-
-    initShowcaseUI();
-
-    let isMouseDown = false;
-    let startX = 0;
-    let scrollLeftStart = 0;
-    let hasDragged = false;
-
-    carouselViewport.addEventListener('wheel', (e) => {
-      if (activeIndex !== null) return;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        carouselViewport.scrollLeft += e.deltaY * 1.35;
-      }
-    }, { passive: false });
-
-    carouselViewport.addEventListener('mousedown', (e) => {
-      if (activeIndex !== null) return;
-      isMouseDown = true;
-      hasDragged = false;
-      carouselViewport.classList.add('dragging');
-      startX = e.pageX - carouselViewport.offsetLeft;
-      scrollLeftStart = carouselViewport.scrollLeft;
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isMouseDown) return;
-      const x = e.pageX - carouselViewport.offsetLeft;
-      const walk = (x - startX) * 1.4;
-      if (Math.abs(walk) > 8) hasDragged = true;
-      carouselViewport.scrollLeft = scrollLeftStart - walk;
-    });
-
-    window.addEventListener('mouseup', () => {
-      if (!isMouseDown) return;
-      isMouseDown = false;
-      carouselViewport.classList.remove('dragging');
-      setTimeout(() => { hasDragged = false; }, 50);
-    });
+    initDetailControls();
 
     function updateDetailContent(index) {
       const product = SECTION1_PRODUCTS[index];
+      if (!product) return;
       detailBrand.textContent = product.brand;
       detailVariant.textContent = product.variant;
       detailVariant.style.color = product.color;
       detailPrice.textContent = product.price;
       detailDesc.textContent = product.description;
 
-      ambientDynamicAura.style.setProperty('--aura-left', product.auraLeft);
-      ambientDynamicAura.style.setProperty('--aura-right', product.auraRight);
+      if (ambientDynamicAura) {
+        ambientDynamicAura.style.setProperty('--aura-left', product.auraLeft);
+        ambientDynamicAura.style.setProperty('--aura-right', product.auraRight);
+      }
 
       Array.from(productSwatches.children).forEach((el, idx) => {
         el.classList.toggle('active', idx === index);
@@ -3984,22 +5199,18 @@
       peekPrevProduct.onclick = () => switchActiveProduct(prevIdx);
     }
 
-    function selectProductFromCarousel(index, clickedSlotEl) {
-      if (isAnimating || activeIndex !== null) return;
+    function openProductDetail(index, clickedCardEl) {
+      if (isAnimating || activeIndex !== null || !SECTION1_PRODUCTS[index]) return;
       isAnimating = true;
       activeIndex = index;
 
-      playProductWaterChime(index);
-      playWaveGlide();
+      if (typeof playProductWaterChime === 'function') playProductWaterChime(index);
+      if (typeof playWaveGlide === 'function') playWaveGlide();
 
       const product = SECTION1_PRODUCTS[index];
-      const slotImg = clickedSlotEl.querySelector('.slot-img');
-      const startRect = slotImg.getBoundingClientRect();
+      const slotImg = clickedCardEl ? clickedCardEl.querySelector('img') : null;
+      const startRect = slotImg ? slotImg.getBoundingClientRect() : null;
       const targetRect = heroProductStage.getBoundingClientRect();
-
-      const deltaX = (startRect.left + startRect.width / 2) - (targetRect.left + targetRect.width / 2);
-      const deltaY = (startRect.top + startRect.height / 2) - (targetRect.top + targetRect.height / 2);
-      const startScale = startRect.width / targetRect.width;
 
       const actor = document.createElement('div');
       actor.className = 'stage-actor';
@@ -4009,29 +5220,36 @@
       currentActorEl = actor;
 
       updateDetailContent(index);
-      sectionShowcase.classList.add('detail-active');
+      if (hrhStageEl) hrhStageEl.classList.add('detail-active');
 
-      const anim = actor.animate(
-        [
-          { transform: `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${startScale}) rotate(-4deg)`, opacity: 1 },
-          { transform: `translate3d(${deltaX * 0.25}px, ${deltaY * 0.15 - 18}px, 0) scale(${Math.min(1.06, startScale + 0.35)}) rotate(2deg)`, opacity: 1, offset: 0.65 },
-          { transform: 'translate3d(0px, 0px, 0) scale(1) rotate(0deg)', opacity: 1 }
-        ],
-        { duration: 850, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-      );
-
-      anim.onfinish = () => {
+      if (startRect && targetRect.width) {
+        const deltaX = (startRect.left + startRect.width / 2) - (targetRect.left + targetRect.width / 2);
+        const deltaY = (startRect.top + startRect.height / 2) - (targetRect.top + targetRect.height / 2);
+        const startScale = Math.max(0.25, startRect.width / targetRect.width);
+        const anim = actor.animate(
+          [
+            { transform: `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${startScale}) rotate(-4deg)`, opacity: 1 },
+            { transform: `translate3d(${deltaX * 0.25}px, ${deltaY * 0.15 - 18}px, 0) scale(${Math.min(1.06, startScale + 0.35)}) rotate(2deg)`, opacity: 1, offset: 0.65 },
+            { transform: 'translate3d(0px, 0px, 0) scale(1) rotate(0deg)', opacity: 1 }
+          ],
+          { duration: 800, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        );
+        anim.onfinish = () => {
+          actor.classList.add('settled');
+          isAnimating = false;
+        };
+      } else {
         actor.classList.add('settled');
         isAnimating = false;
-      };
+      }
     }
 
     function switchActiveProduct(nextIndex) {
       if (isAnimating || nextIndex === activeIndex || activeIndex === null) return;
       isAnimating = true;
 
-      playProductWaterChime(nextIndex);
-      playWaveGlide();
+      if (typeof playProductWaterChime === 'function') playProductWaterChime(nextIndex);
+      if (typeof playWaveGlide === 'function') playWaveGlide();
       const prevIndex = activeIndex;
       const direction = nextIndex > prevIndex ? 1 : -1;
       activeIndex = nextIndex;
@@ -4087,28 +5305,21 @@
       if (isAnimating || activeIndex === null) return;
       isAnimating = true;
 
-      playWaveGlide();
+      if (typeof playWaveGlide === 'function') playWaveGlide();
       const returningIndex = activeIndex;
-      const targetSlot = carouselTrack.children[returningIndex];
+      const gridEl = document.getElementById('hrhGrid');
+      const targetCard = gridEl ? gridEl.children[returningIndex] : null;
+      const slotImg = targetCard ? targetCard.querySelector('img') : null;
 
-      if (targetSlot) {
-        const slotLeft = targetSlot.offsetLeft;
-        const slotWidth = targetSlot.offsetWidth;
-        const viewportWidth = carouselViewport.clientWidth;
-        carouselViewport.scrollLeft = slotLeft - viewportWidth / 2 + slotWidth / 2;
-      }
+      if (hrhStageEl) hrhStageEl.classList.remove('detail-active');
 
-      const slotImg = targetSlot.querySelector('.slot-img');
-      const endRect = slotImg.getBoundingClientRect();
-      const stageRect = heroProductStage.getBoundingClientRect();
+      if (currentActorEl && slotImg) {
+        const endRect = slotImg.getBoundingClientRect();
+        const stageRect = heroProductStage.getBoundingClientRect();
+        const deltaX = (endRect.left + endRect.width / 2) - (stageRect.left + stageRect.width / 2);
+        const deltaY = (endRect.top + endRect.height / 2) - (stageRect.top + stageRect.height / 2);
+        const endScale = stageRect.width ? Math.max(0.25, endRect.width / stageRect.width) : 0.6;
 
-      const deltaX = (endRect.left + endRect.width / 2) - (stageRect.left + stageRect.width / 2);
-      const deltaY = (endRect.top + endRect.height / 2) - (stageRect.top + stageRect.height / 2);
-      const endScale = endRect.width / stageRect.width;
-
-      sectionShowcase.classList.remove('detail-active');
-
-      if (currentActorEl) {
         currentActorEl.classList.remove('settled');
         const backAnim = currentActorEl.animate(
           [
@@ -4116,9 +5327,8 @@
             { transform: `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${endScale})`, opacity: 1, offset: 0.85 },
             { transform: `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${endScale})`, opacity: 0 }
           ],
-          { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
         );
-
         backAnim.onfinish = () => {
           heroProductStage.innerHTML = '';
           currentActorEl = null;
@@ -4126,181 +5336,816 @@
           isAnimating = false;
         };
       } else {
+        heroProductStage.innerHTML = '';
+        currentActorEl = null;
         activeIndex = null;
         isAnimating = false;
       }
     }
 
-    const detailCloseBtn = document.getElementById('detailCloseBtn');
     if (detailCloseBtn) detailCloseBtn.addEventListener('click', returnToCarousel);
-    backLineupBtn.addEventListener('click', returnToCarousel);
+    if (backLineupBtn) backLineupBtn.addEventListener('click', returnToCarousel);
     window.resetToLineup = returnToCarousel;
 
-    // =========================================================================
-    // 4. SECTION 2: SCROLL-DRIVEN 3D KINETIC DECK
-    // =========================================================================
-    const sectionDeckTrigger = document.getElementById('sectionDeckTrigger');
-    const deckAnchor = document.getElementById('deckAnchor');
-    const deckCausticShadow = document.getElementById('deckCausticShadow');
-    const scrollMeterFill = document.getElementById('scrollMeterFill');
-    const scrollStateLabel = document.getElementById('scrollStateLabel');
-    const scrollPctLabel = document.getElementById('scrollPctLabel');
-    const deckActionHint = document.getElementById('deckActionHint');
+    (function initHelixRibbonHero() {
+      const root = sectionShowcase;
+      const stage = document.getElementById('hrhStage');
+      const view = document.getElementById('hrhView');
+      const group = document.getElementById('hrhGroup');
+      const screw = document.getElementById('hrhScrew');
+      const l1 = document.getElementById('hrhL1');
+      const l2 = document.getElementById('hrhL2');
+      const port = document.getElementById('hrhPort');
+      const countEl = document.getElementById('hrhCount');
+      const foot = document.getElementById('hrhFoot');
+      const grid = document.getElementById('hrhGrid');
+      if (!root || !stage || !view || !group || !screw || !l1 || !l2 || !port || !countEl || !foot || !grid) return;
 
-    const kineticCardEls = [];
-    let hoverDeckCard = -1;
+      const HELIX_ITEMS = [
+        { src: 'images/barker_wellness_clean.png', title: 'Barker Wellness Co.', sub: 'Wholesale Supply • $38', price: '$38.00', priceNum: 38.00, brand: 'Barker Wellness Co.', variant: 'Nighttime Adaptogen Gummies', image: 'images/barker_wellness_clean.png', color: '#7c3aed' },
+        { src: 'images/hydranate_electrolyte_clean.png', title: 'HydraNate Nutrition', sub: 'Amazon USA FBA • $26.99', price: '$26.99', priceNum: 26.99, brand: 'HydraNate Nutrition', variant: 'Electrolyte Drink Mix', image: 'images/hydranate_electrolyte_clean.png', color: '#0284c7' },
+        { src: 'images/strutz_arch_support_clean.png', title: 'Strutz® Sole Angel®', sub: 'MAP Compliant • $19.95', price: '$19.95', priceNum: 19.95, brand: 'Strutz® Sole Angel®', variant: 'Cushioned Arch Support', image: 'images/strutz_arch_support_clean.png', color: '#65a30d' },
+        { src: 'images/olive_gold_03_balanced.png', title: 'Olive Gold 03® Cream', sub: 'Direct Sourcing • $49', price: '$49.00', priceNum: 49.00, brand: 'Olive Gold 03®', variant: 'Super Oxygen Cream (100ml)', image: 'images/olive_gold_03_balanced.png', color: '#ca8a04' },
+        { src: 'images/kahi_multi_balm.png', title: 'KAHI Seoul Multi Balm', sub: 'Flagship SKU • $34', price: '$34.00', priceNum: 34.00, brand: 'KAHI Seoul', variant: 'Wrinkle Bounce Multi Balm', image: 'images/kahi_multi_balm.png', color: '#e11d48' },
+        { src: 'images/olay_cleanser.png', title: 'OLAY Total Effects', sub: 'Climate Fulfillment • $28.50', price: '$28.50', priceNum: 28.50, brand: 'OLAY Total Effects', variant: '7-in-1 Foaming Cleanser', image: 'images/olay_cleanser.png', color: '#b45309' },
+        { src: 'images/luxury_oceanic_perfume_1793454482906.webp', title: 'Oceanic Extrait', sub: 'Luxury Beauty Distribution' },
+        { src: 'images/marine_night_serum_1793454501491.webp', title: 'Marine Night Serum', sub: 'Skincare Wholesale Line' },
+        { src: 'images/moisturizing_cream_jar_1793454520456.webp', title: 'Hydra Moisture Jar', sub: 'Retail-Ready Case Packs' },
+        { src: 'images/emerald_algae_ampoule_1793454545965.webp', title: 'Emerald Algae Ampoule', sub: 'Clinical Brand Care' },
+        { src: 'images/turquoise_peptide_mist_1793454573801.webp', title: 'Turquoise Peptide Mist', sub: 'Multi-Channel Supply' },
+        { src: 'images/image.webp', title: 'Marine Collagen', sub: 'Brand Partnership Program' }
+      ];
 
-    function initSection2Deck() {
-      deckAnchor.innerHTML = '';
-      deckAnchor.appendChild(deckCausticShadow);
-      kineticCardEls.length = 0;
+      const GREETING = 'AUTHORIZED';
+      const NAME = 'PRODUCTS';
+      const ribbon = HELIX_ITEMS.slice(0, 12).reverse();
+      const tiles = HELIX_ITEMS.slice(0, 6);
 
-      SECTION2_PRODUCTS.forEach((product, i) => {
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const seg = (p, a, b) => clamp01((p - a) / (b - a));
+      const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      const easeSine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+      const px = (v) => v.toFixed(2) + 'px';
+
+      const PHASE = {
+        bio: [0, 0.06],
+        split: [0.08, 0.36],
+        helix: [0.02, 0.62],
+        grid: [0.53, 0.63],
+        gridStagger: 0.026,
+        gridScroll: [0.8, 1],
+        calmOut: [0.04, 0.2],
+        calmIn: [0.42, 0.58]
+      };
+      const HELIX = { perTurn: 7, slices: 3, pitch: 1.34, tiltZ: -17, tiltX: -9 };
+
+      const headline = (p) => {
+        const t = easeInOut(seg(p, PHASE.split[0], PHASE.split[1]));
+        return { l1: t, l2: -t, gone: t >= 1 };
+      };
+      const helix = (p) => {
+        const t = seg(p, PHASE.helix[0], PHASE.helix[1]);
+        return { rise: easeSine(t) * 0.35 + t * 0.65, spin: -0.85 * Math.PI + t * 2.1 * Math.PI, t };
+      };
+      const gridCard = (p, i) => {
+        const a = PHASE.grid[0] + i * PHASE.gridStagger;
+        return easeOut(seg(p, a, a + (PHASE.grid[1] - PHASE.grid[0])));
+      };
+      const gridScroll = (p) => easeInOut(seg(p, PHASE.gridScroll[0], PHASE.gridScroll[1]));
+
+      const buildLetters = (text, delay0) => {
+        const frag = document.createDocumentFragment();
+        Array.from(text).forEach((c, i) => {
+          const sp = document.createElement('span');
+          sp.className = 'hrh-ch';
+          sp.style.animationDelay = (delay0 + i * 0.045).toFixed(3) + 's';
+          if (c === ' ') {
+            const gap = document.createElement('span');
+            gap.style.display = 'inline-block';
+            gap.style.width = '0.12em';
+            sp.appendChild(gap);
+          } else {
+            sp.textContent = c;
+          }
+          frag.appendChild(sp);
+        });
+        return frag;
+      };
+
+      const firstWord = GREETING.split(' ')[0];
+      const restWords = GREETING.slice(firstWord.length).trimStart();
+      l1.innerHTML = '';
+      const leadSpan = document.createElement('span');
+      leadSpan.setAttribute('data-lead', '');
+      leadSpan.style.display = 'inline-block';
+      leadSpan.appendChild(buildLetters(restWords ? firstWord + ' ' : firstWord, 0.08));
+      l1.appendChild(leadSpan);
+      if (restWords) {
+        l1.appendChild(buildLetters(restWords, 0.08 + (firstWord.length + 1) * 0.045));
+      }
+
+      l2.innerHTML = '';
+      l2.appendChild(buildLetters(NAME, 0.3));
+
+      screw.innerHTML = '';
+      ribbon.forEach((pr) => {
+        for (let j = 0; j < HELIX.slices * 2; j++) {
+          const sl = document.createElement('div');
+          sl.className = 'hrh-slice';
+          sl.style.backgroundImage = 'url("' + pr.src + '")';
+          screw.appendChild(sl);
+        }
+      });
+
+      grid.innerHTML = '';
+      tiles.forEach((pr, idx) => {
         const card = document.createElement('div');
-        card.className = 'kinetic-card';
-        card.dataset.index = i;
-        card.style.setProperty('--card-color', product.color);
-        card.style.setProperty('--card-glow', product.glow);
-
+        card.className = 'hrh-card';
         card.innerHTML = `
-          <div class="card-glass-body">
-            <div class="card-glow-blob"></div>
-            <div class="card-header-bar">
-              <span class="card-tag">${product.tag}</span>
-              <span class="card-num">T-0${i + 1}</span>
-            </div>
-            <div class="card-img-zone">
-              <img class="card-img" src="${product.image}" alt="${product.variant}" draggable="false" />
-            </div>
-            <div class="card-footer-info">
-              <div class="card-title">${product.variant}</div>
-              <div class="card-formula">
-                <span>${product.formula}</span>
-                <span class="card-price-tag">${product.price}</span>
-              </div>
-            </div>
+          <div class="hrh-card-img">
+            <img src="${pr.src}" alt="${pr.title}" width="720" height="480" loading="lazy" draggable="false" />
+          </div>
+          <div class="hrh-cap" style="opacity:0">
+            <span>${pr.title}</span>
+            <span class="hrh-cap-sub">${pr.sub}</span>
           </div>
         `;
-
-        card.addEventListener('mouseenter', () => {
-          hoverDeckCard = i;
-          playWaterDrop(450 + i * 60);
-          applyScrollKineticMorph(true);
-        });
-
-        card.addEventListener('mouseleave', () => {
-          hoverDeckCard = -1;
-          applyScrollKineticMorph(true);
-        });
-
         card.addEventListener('click', () => {
-          addToRitualBag(product, card);
+          openProductDetail(idx, card);
         });
-
-        deckAnchor.appendChild(card);
-        kineticCardEls.push(card);
+        grid.appendChild(card);
       });
-    }
 
-    initSection2Deck();
+      const slices = Array.from(screw.children);
+      const cards = Array.from(grid.children);
+      const n = ribbon.length;
+      const S = HELIX.slices;
+      const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    let lastProgressSound = 0;
+      const L = {
+        W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
+        l1x: 0, l2x: 0, cols: 3, slot: [], tw: 0, th: 0, gridH: 0, top: 0, g: 0
+      };
 
-    let lastDeckProgress = -1;
-    let lastDeckPct = -1;
-    let lastDeckState = '';
-    function applyScrollKineticMorph(force) {
-      const rect = sectionDeckTrigger.getBoundingClientRect();
-      if (!force && (rect.bottom < -80 || rect.top > window.innerHeight + 80)) return;
-      const totalScrollable = rect.height - window.innerHeight;
-      const scrolled = -rect.top;
-      let progress = Math.max(0, Math.min(1, scrolled / totalScrollable));
-      if (!force && progress === lastDeckProgress) return;
-      lastDeckProgress = progress;
+      let cur = 0;
+      let goal = 0;
+      let lastDrawnP = -1;
 
-      const pctDisplay = Math.round(progress * 100);
-      if (pctDisplay !== lastDeckPct) {
-        lastDeckPct = pctDisplay;
-        scrollMeterFill.style.width = `${pctDisplay}%`;
-        scrollPctLabel.textContent = `${pctDisplay}% Viewed`;
-      }
+      const draw = (force) => {
+        const p = cur;
+        const { W, H } = L;
+        if (!W) return;
+        if (!force && Math.abs(p - lastDrawnP) < 0.00002) return;
+        lastDrawnP = p;
+        const calm = reduced;
 
-      const deckState = progress < 0.18 ? 'a' : progress < 0.82 ? 'b' : 'c';
-      if (deckState !== lastDeckState) {
-        lastDeckState = deckState;
-        if (deckState === 'a') {
-          scrollStateLabel.textContent = 'Featured Brand Lineup';
-          deckActionHint.textContent = '↓ Scroll Down to Expand Wholesale Lineup';
-        } else if (deckState === 'b') {
-          scrollStateLabel.textContent = 'Expanding Product Portfolio';
-          deckActionHint.textContent = '⤹ Viewing Authorized Distribution SKUs';
+        const hd = headline(p);
+        const out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1;
+        const shift = W * 0.95;
+        const z = L.zHead;
+        const s = L.persp / (L.persp - z);
+        const setHead = (el, dx) => {
+          const x = Number(el.dataset.x) + dx / s;
+          const y = Number(el.dataset.y);
+          el.style.transform = 'translate3d(' + px(x) + ',' + px(y) + ',' + px(z) + ')';
+          el.style.opacity = calm ? String(out) : hd.gone ? '0' : '1';
+        };
+        setHead(l1, calm ? 0 : hd.l1 * shift);
+        setHead(port, calm ? 0 : hd.l1 * shift);
+        setHead(l2, calm ? 0 : hd.l2 * shift);
+
+        const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1]);
+        foot.style.opacity = String(1 - bioT);
+        foot.style.transform = 'translate3d(0,' + px(bioT * 40) + ',0)';
+
+        const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.08);
+        countEl.style.opacity = String(1 - cT);
+        countEl.style.transform = 'translate3d(' + px(-cT * 30) + ',0,0)';
+
+        const hx = helix(p);
+        if (calm || hx.t <= 0 || hx.t >= 1) {
+          if (group.style.visibility !== 'hidden') group.style.visibility = 'hidden';
         } else {
-          scrollStateLabel.textContent = 'Full Featured Selection';
-          deckActionHint.textContent = '✨ Click Any Product to Add to Wholesale Order';
+          if (group.style.visibility !== 'visible') group.style.visibility = 'visible';
+          const span = (L.pitch * ((n - 1) * L.dTheta)) / (Math.PI * 2);
+          const reach = H / 2 + span / 2 + L.ch * 1.6;
+          const rise = reach - hx.rise * 2 * reach;
+          const phi = hx.spin;
+          const screwY = -(L.pitch * phi) / (Math.PI * 2);
+          const centre = -(span / 2) + screwY;
+          group.style.transform =
+            'translate3d(' + px(-W * 0.04) + ',' + px(rise - centre) + ',' + px(-L.R) + ') rotateZ(' + HELIX.tiltZ + 'deg) rotateX(' + HELIX.tiltX + 'deg)';
+          screw.style.transform = 'rotateY(' + ((phi * 180) / Math.PI).toFixed(3) + 'deg) translate3d(0,' + px(screwY) + ',0)';
         }
+
+        const scrollY = gridScroll(p);
+        const avail = H - L.top - L.g;
+        const landY = H * 0.42;
+        const endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH;
+        const baseY = landY + (endY - landY) * scrollY;
+        for (let i = 0; i < cards.length; i++) {
+          const el = cards[i];
+          const slot = L.slot[i];
+          const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i);
+          if (t <= 0) {
+            if (el.style.opacity !== '0') {
+              el.style.opacity = '0';
+              el.style.pointerEvents = 'none';
+            }
+            continue;
+          }
+          el.style.pointerEvents = t > 0.8 ? 'auto' : 'none';
+          const cap = el.lastElementChild;
+          if (calm) {
+            el.style.opacity = String(t);
+            el.style.transform = 'translate3d(' + px(slot.x) + ',' + px(baseY + slot.y) + ',0)';
+            cap.style.opacity = '1';
+            continue;
+          }
+          const k = 1 - t;
+          const grow = 1 + 0.35 * k;
+          const row = Math.floor(i / L.cols);
+          const col = i % L.cols;
+          const sx = slot.x;
+          const sy = baseY + slot.y;
+          let fromX = sx;
+          let fromY = sy;
+          if (row > 0) fromY = H + L.th * 0.2;
+          else if (col === 0) fromX = -L.tw * 1.15;
+          else if (col === L.cols - 1) fromX = W + L.tw * 0.15;
+          else fromY = -L.th * 1.15;
+          const x = sx + (fromX - sx) * k;
+          const y = sy + (fromY - sy) * k;
+          el.style.opacity = String(Math.min(1, t * 3));
+          el.style.transform =
+            'translate3d(' + px(x) + ',' + px(y) + ',0) perspective(' + px(L.persp) + ') rotateX(' + (k * 16).toFixed(2) + 'deg) scale(' + grow.toFixed(4) + ')';
+          cap.style.opacity = String(seg(t, 0.8, 1));
+        }
+      };
+
+      const layout = () => {
+        const W = stage.clientWidth;
+        const H = stage.clientHeight;
+        if (!W || !H) return;
+        L.W = W;
+        L.H = H;
+        const mobile = W < 720;
+        const g = parseFloat(getComputedStyle(foot).paddingLeft) || 24;
+        L.g = g;
+
+        const U = Math.max(Math.min(W, H * 1.6), H * 0.62);
+        L.cw = U * 0.4;
+        L.ch = L.cw / 1.5;
+        L.dTheta = (Math.PI * 2) / HELIX.perTurn;
+        L.R = L.cw / L.dTheta;
+        L.pitch = L.ch * HELIX.pitch;
+        L.persp = U * 1.05;
+        view.style.perspective = px(L.persp);
+        const sw = 2 * L.R * Math.sin(L.dTheta / S / 2);
+        const dy = (L.pitch * (L.dTheta / S)) / (Math.PI * 2);
+        const skew = (Math.atan2(dy, sw) * 180) / Math.PI;
+        for (let k = 0; k < slices.length; k++) {
+          const back = k % 2;
+          const i = Math.floor(k / (2 * S));
+          const j = Math.floor(k / 2) % S;
+          const a = i * L.dTheta + (j + 0.5) * (L.dTheta / S);
+          const y = -(L.pitch * a) / (Math.PI * 2);
+          const el = slices[k];
+          el.style.width = px(sw + 2);
+          el.style.height = px(L.ch);
+          el.style.backgroundSize = px(sw * S) + ' ' + px(L.ch);
+          el.style.backgroundPosition = px(1 - (back ? S - 1 - j : j) * sw) + ' 0px';
+          el.style.transform =
+            'rotateY(' + ((a * 180) / Math.PI).toFixed(3) + 'deg) translate3d(' + px(-sw / 2 - 1) + ',' + px(y - L.ch / 2 + dy / 2) + ',' + px(L.R) + ') skewY(' + (-skew).toFixed(3) + 'deg)' +
+            (back ? ' translateX(' + px(sw + 2) + ') rotateY(180deg)' : '');
+        }
+
+        L.zHead = -L.R * 0.45;
+        const s = L.persp / (L.persp - L.zHead);
+        l1.style.fontSize = '100px';
+        l2.style.fontSize = '100px';
+        const w1 = l1.offsetWidth;
+        const w2 = l2.offsetWidth;
+        const cap = 0.86;
+        const base = 0.925;
+        const lead1 = l1.querySelector('[data-lead]');
+        const o2 = restWords ? (lead1 ? lead1.offsetWidth / 100 : 0.5) : (w1 / 100) * 0.24;
+        const pw = cap * 0.8;
+        const gap = 0.06;
+        const lg = cap * 0.1;
+        const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100);
+        const bh = cap * 2 + lg;
+        const f = Math.min(((mobile ? 0.9 : 0.78) * W) / bw, ((mobile ? 0.34 : 0.44) * H) / bh);
+        const capH = cap * f;
+        const left = -(bw * f) / 2 + (mobile ? 0 : W * 0.015);
+        const topY = H * (mobile ? -0.04 : -0.02) - (bh * f) / 2;
+        const place = (el, x, capTop) => {
+          el.style.fontSize = px(f / s);
+          el.dataset.x = String(x / s);
+          el.dataset.y = String((capTop - base * f + capH) / s);
+        };
+        place(l1, left, topY);
+        place(l2, left + o2 * f, topY + capH + lg * f);
+        L.l1x = left;
+        L.l2x = left + o2 * f;
+        port.style.width = px((pw * f) / s);
+        port.style.height = px(capH / s);
+        port.dataset.x = String((left + (w1 / 100 + gap) * f) / s);
+        port.dataset.y = String(topY / s);
+
+        const ch = countEl.offsetHeight;
+        const baseline2 = topY + capH * 2 + lg * f;
+        if (mobile) {
+          countEl.style.left = px(W / 2 + left);
+          countEl.style.top = px(H / 2 + baseline2 + 22);
+        } else {
+          countEl.style.left = px(W / 2 + left);
+          countEl.style.top = px(H / 2 + baseline2 - ch);
+        }
+
+        const cols = mobile ? 2 : 3;
+        const gx = mobile ? 14 : Math.round(g * 1.15);
+        const gy = mobile ? 18 : Math.round(g * 0.95);
+        const navEl = stage.querySelector('.hrh-nav');
+        const navBottom = navEl ? navEl.offsetTop + navEl.offsetHeight : 112;
+        const capRow = 24;
+        const rows = Math.ceil(tiles.length / cols);
+        L.cols = cols;
+        L.top = navBottom + (mobile ? 12 : 20);
+        const availH = Math.max(240, H - L.top - g);
+        const maxGridW = mobile ? (W - 2 * g) : Math.min(W - 2 * g, 960);
+        const twFromW = (maxGridW - (cols - 1) * gx) / cols;
+        const maxThFromH = (availH - (rows - 1) * gy - rows * capRow) / rows * 0.92;
+        L.th = Math.min(twFromW / 1.65, maxThFromH);
+        L.tw = Math.min(twFromW, L.th * 1.65);
+        const totalGridW = cols * L.tw + (cols - 1) * gx;
+        const startX = (W - totalGridW) / 2;
+        L.gridH = rows * (L.th + capRow) + (rows - 1) * gy;
+        L.slot = tiles.map((_, i) => ({
+          x: startX + (i % cols) * (L.tw + gx),
+          y: Math.floor(i / cols) * (L.th + capRow + gy)
+        }));
+        cards.forEach((c) => {
+          const img = c.firstElementChild;
+          img.style.width = px(L.tw);
+          img.style.height = px(L.th);
+          c.style.width = px(L.tw);
+        });
+        draw(true);
+      };
+
+      const target = () => {
+        const r = root.getBoundingClientRect();
+        const run = r.height - stage.offsetHeight;
+        return run > 0 ? clamp01(-r.top / run) : 0;
+      };
+
+      let raf = 0;
+      let last = performance.now();
+      let visible = false;
+
+      const wake = () => {
+        if (!visible || raf) return;
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      };
+
+      const tick = (now) => {
+        const dt = Math.min(64, now - last);
+        last = now;
+        goal = target();
+        if (reduced) {
+          cur = goal;
+        } else {
+          const k = 1 - Math.exp(-dt / 85);
+          cur += (goal - cur) * k;
+          if (Math.abs(goal - cur) < 0.0001) cur = goal;
+        }
+        draw(false);
+        if (visible && Math.abs(goal - cur) >= 0.0001) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          raf = 0;
+        }
+      };
+
+      const startSection = () => {
+        layout();
+        cur = target();
+        draw(true);
+        root.setAttribute('data-ready', 'true');
+
+        const io = new IntersectionObserver((es) => {
+          const entry = es[es.length - 1];
+          visible = entry.isIntersecting;
+          if (visible) {
+            if (!root.getAttribute('data-entered')) {
+              root.setAttribute('data-entered', 'true');
+            }
+            wake();
+          }
+        }, { threshold: 0.01 });
+        io.observe(root);
+
+        window.addEventListener('scroll', wake, { passive: true });
+
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => layout());
+          ro.observe(stage);
+        }
+      };
+
+      const fonts = document.fonts;
+      let started = false;
+      const go = () => {
+        if (started) return;
+        started = true;
+        startSection();
+      };
+      setTimeout(go, 2500);
+      if (fonts && fonts.load) {
+        Promise.all([
+          fonts.load("400 100px Anton"),
+          fonts.load("700 13px 'Inter Tight'")
+        ]).catch(() => undefined).then(go);
+      } else {
+        go();
+      }
+    })();
+
+    // =========================================================================
+    // 4. SECTION 2 (3RD VISIBLE): COLOUR WASH SERVICES SLIDER
+    // =========================================================================
+    const sectionDeckTrigger = document.getElementById('sectionDeckTrigger');
+    function applyScrollKineticMorph() {}
+
+    (function initColourWashServices() {
+      const host = sectionDeckTrigger;
+      const bgBase = document.getElementById('cwBgBase');
+      const bgWash = document.getElementById('cwBgWash');
+      const wordWrap = document.getElementById('cwWordWrap');
+      const cardTilt = document.getElementById('cwCardTilt');
+      const titleWrap = document.getElementById('cwTitleWrap');
+      const captionWrap = document.getElementById('cwCaptionWrap');
+      const countWrap = document.getElementById('cwCountWrap');
+      const lineEl = document.getElementById('cwLine');
+      const totalEl = document.getElementById('cwTotal');
+      const liveEl = document.getElementById('cwLive');
+      const prevBtn = document.getElementById('cwPrevBtn');
+      const nextBtn = document.getElementById('cwNextBtn');
+      if (!host || !bgBase || !bgWash || !wordWrap || !cardTilt || !titleWrap || !captionWrap || !countWrap || !lineEl) return;
+
+      const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+      const INTERVAL = 5;
+      const DURATION = 1.1;
+
+      const SLIDES = [
+        {
+          word: 'AMAZON',
+          tag: '01 / AMAZON USA',
+          metric: '99.4%',
+          metricLabel: 'Buy Box Stability',
+          cardTitle: 'Amazon FBA & FBM Operations',
+          points: [
+            'Brand-gated catalog management & Buy Box protection',
+            'High-velocity FBA inventory replenishment across US hubs',
+            'Listing optimization & retail-ready compliance prep'
+          ],
+          badge: 'Verified US Seller',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+          title: 'Amazon USA Marketplace Operations',
+          caption: 'Full-scale Amazon FBA & FBM inventory supply, Buy Box stability, brand-gated listing excellence, and high-velocity USA fulfillment.',
+          colour: '#072438',
+          cardBg: 'rgba(6, 26, 42, 0.86)',
+          ink: '#e0f5fe'
+        },
+        {
+          word: 'WHOLESALE',
+          tag: '02 / WHOLESALE B2B',
+          metric: '50+',
+          metricLabel: 'Partner Brands',
+          cardTitle: 'Authorized Wholesale Distribution',
+          points: [
+            'High-volume case-pack & pallet purchasing programs',
+            'Consistent year-round stock availability & reorder cadence',
+            'Dedicated B2B account support for retail & e-commerce'
+          ],
+          badge: 'Case-Pack Ready',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>',
+          title: 'Authorized Wholesale Distribution',
+          caption: 'High-volume case-pack purchasing, consistent stock replenishment, and transparent B2B supply chains for established consumer brands.',
+          colour: '#035388',
+          cardBg: 'rgba(3, 56, 94, 0.86)',
+          ink: '#f0faff'
+        },
+        {
+          word: 'SOURCING',
+          tag: '03 / DIRECT SOURCING',
+          metric: '100%',
+          metricLabel: 'Authentic Supply',
+          cardTitle: 'Direct Manufacturer Partnerships',
+          points: [
+            'Direct procurement from brand owners & authorized labs',
+            'Complete invoice chain & lot-code traceability',
+            'Zero gray-market exposure — strict authenticity guarantee'
+          ],
+          badge: 'Brand Direct',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
+          title: 'Direct Manufacturer Partnerships',
+          caption: '100% authentic, manufacturer-direct inventory sourced straight from brand owners with full invoice traceability and zero gray-market risk.',
+          colour: '#0f4c5c',
+          cardBg: 'rgba(11, 56, 68, 0.88)',
+          ink: '#e6fffa'
+        },
+        {
+          word: 'PROTECT',
+          tag: '04 / MAP COMPLIANCE',
+          metric: '100%',
+          metricLabel: 'MAP Enforced',
+          cardTitle: 'Strict MAP & Brand Protection',
+          points: [
+            'Zero price erosion — strict Minimum Advertised Price rules',
+            'Authorized seller governance across US marketplaces',
+            'Long-term brand equity & premium positioning care'
+          ],
+          badge: 'MAP Compliant',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+          title: 'Strict MAP & Brand Protection',
+          caption: 'Disciplined Minimum Advertised Price enforcement, authorized seller governance, and brand-equity preservation across every US channel.',
+          colour: '#e0f2fe',
+          cardBg: 'rgba(255, 255, 255, 0.88)',
+          ink: '#072438'
+        },
+        {
+          word: 'LOGISTICS',
+          tag: '05 / US WAREHOUSING',
+          metric: '24–48h',
+          metricLabel: 'Priority Dispatch',
+          cardTitle: 'Climate-Controlled US Fulfillment',
+          points: [
+            'Temperature-regulated storage for skincare & beauty SKUs',
+            'FNSKU labeling, poly-bagging & FBA prep in-house',
+            'Fast nationwide carrier dispatch & inventory tracking'
+          ],
+          badge: 'Climate Controlled',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+          title: 'Climate-Controlled US Warehousing',
+          caption: 'Temperature-regulated storage for skincare, beauty, and wellness SKUs with rapid FBA prep and priority nationwide dispatch.',
+          colour: '#0a192f',
+          cardBg: 'rgba(10, 24, 46, 0.88)',
+          ink: '#7dd3fc'
+        }
+      ];
+
+      const n = SLIDES.length;
+      if (totalEl) totalEl.textContent = String(n).padStart(2, '0');
+
+      const state = { index: 0, prev: null, busy: false, paused: false, timer: null };
+      const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      function makeSwapNode(text, isLeaving, dir, delayMs) {
+        const cell = document.createElement('div');
+        cell.className = 'cw-swap-cell' + (isLeaving ? ' wash-leave' : '');
+        if (isLeaving) cell.setAttribute('aria-hidden', 'true');
+        const mask = document.createElement('span');
+        mask.className = 'cw-swap-mask';
+        const inner = document.createElement('span');
+        inner.className = 'cw-swap-inner wash-move';
+        inner.textContent = text;
+        if (state.prev) {
+          inner.style.setProperty('--dir', String(dir));
+          inner.style.animation = `${isLeaving ? 'wash-down' : 'wash-up'} 1s ${EASE} ${delayMs + (isLeaving ? 0 : 120)}ms both`;
+        }
+        mask.appendChild(inner);
+        cell.appendChild(mask);
+        return cell;
       }
 
-      const currentTick = Math.floor(progress * 10);
-      if (currentTick !== lastProgressSound) {
-        lastProgressSound = currentTick;
-        playWaterDrop(400 + currentTick * 35);
+      function renderSwap(container, getText, delayMs) {
+        const dir = state.prev ? state.prev.dir : 1;
+        container.innerHTML = '';
+        if (state.prev && state.prev.index !== state.index) {
+          container.appendChild(makeSwapNode(getText(state.prev.index), true, dir, delayMs));
+        }
+        container.appendChild(makeSwapNode(getText(state.index), false, dir, delayMs));
       }
 
-      const anchorRotX = 46 - progress * 36;
-      const anchorRotZ = -30 + progress * 30;
-      const anchorRotY = 14 - progress * 14;
-      const anchorTransY = 16 - progress * 8;
+      function makeWordRow(i, isLeaving, dir, ms) {
+        const row = document.createElement('div');
+        row.className = 'cw-word-row' + (isLeaving ? ' wash-leave' : '');
+        row.style.color = SLIDES[i].ink || '#fff';
+        Array.from(SLIDES[i].word).forEach((ch, k) => {
+          const sp = document.createElement('span');
+          sp.className = 'cw-word-ch wash-move';
+          sp.textContent = ch === ' ' ? '\u00A0' : ch;
+          if (state.prev) {
+            sp.style.setProperty('--dir', String(dir));
+            sp.style.animation = `${isLeaving ? 'wash-down' : 'wash-up'} ${ms}ms ${EASE} ${k * 45 + (isLeaving ? 0 : 120)}ms both`;
+          }
+          row.appendChild(sp);
+        });
+        return row;
+      }
 
-      deckAnchor.style.transform = `translate3d(0, ${anchorTransY}px, 0) rotateX(${anchorRotX}deg) rotateZ(${anchorRotZ}deg) rotateY(${anchorRotY}deg)`;
-      deckCausticShadow.style.opacity = `${1 - progress * 0.35}`;
-      deckCausticShadow.style.transform = `translate(-50%, -50%) rotateX(${75 - progress * 40}deg) scale(${1 + progress * 0.5})`;
+      function makePhotoFrame(i, isLeaving, dir, ms) {
+        const sl = SLIDES[i];
+        const frame = document.createElement('div');
+        frame.className = 'cw-photo-frame wash-move' + (isLeaving ? ' wash-leave' : '');
+        frame.style.backgroundColor = sl.cardBg || 'rgba(6, 26, 42, 0.86)';
+        frame.style.color = sl.ink || '#fff';
+        if (state.prev) {
+          frame.style.setProperty('--dir', String(dir));
+          frame.style.animation = `${isLeaving ? 'wash-card-out' : 'wash-card-in'} ${ms}ms ${EASE} ${isLeaving ? 0 : 60}ms both`;
+        }
+        frame.innerHTML = `
+          <div class="cw-card-top">
+            <span class="cw-card-tag">${sl.tag}</span>
+            <span class="cw-card-icon" aria-hidden="true">${sl.icon}</span>
+          </div>
+          <div class="cw-card-body">
+            <div class="cw-card-metric-wrap">
+              <span class="cw-card-metric">${sl.metric}</span>
+              <span class="cw-card-metric-lbl">${sl.metricLabel}</span>
+            </div>
+            <div class="cw-card-heading">${sl.cardTitle}</div>
+            <ul class="cw-card-list">
+              ${sl.points.map((pt) => `<li>${pt}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="cw-card-foot">
+            <span>MY SEVEN OCEAN</span>
+            <span class="cw-card-status"><span class="cw-card-dot"></span>${sl.badge}</span>
+          </div>
+        `;
+        return frame;
+      }
 
-      const centerIdx = 2;
+      function render() {
+        const slide = SLIDES[state.index];
+        const dir = state.prev ? state.prev.dir : 1;
+        const ms = DURATION * 1000;
 
-      kineticCardEls.forEach((card, idx) => {
-        const stackLayer = idx;
-        const stackZ = stackLayer * 48;
-        const stackY = -stackLayer * 18;
-        const stackX = 0;
-        const stackRotY = 0;
-        const stackRotZ = 0;
+        host.style.color = slide.ink || '#fff';
 
-        const offset = idx - centerIdx;
-        const absOffset = Math.abs(offset);
-        const fanX = offset * 215;
-        const fanZ = -absOffset * 110;
-        const fanY = absOffset * 16;
-        const fanRotY = -offset * 15;
-        const fanRotZ = offset * 3;
-
-        const curX = stackX + (fanX - stackX) * progress;
-        const curY = stackY + (fanY - stackY) * progress;
-        const curZ = stackZ + (fanZ - stackZ) * progress;
-        const curRotY = stackRotY + (fanRotY - stackRotY) * progress;
-        const curRotZ = stackRotZ + (fanRotZ - stackRotZ) * progress;
-
-        let hoverBonusZ = 0;
-        let hoverBonusY = 0;
-        if (hoverDeckCard === idx) {
-          hoverBonusZ = 50;
-          hoverBonusY = -18;
+        // Background colour wash
+        bgBase.style.background = SLIDES[state.prev ? state.prev.index : state.index].colour;
+        bgWash.style.background = slide.colour;
+        bgWash.style.animation = 'none';
+        void bgWash.offsetWidth;
+        if (state.prev) {
+          bgWash.style.animation = `${dir > 0 ? 'wash-from-right' : 'wash-from-left'} ${ms}ms ${EASE} both`;
         }
 
-        card.style.transform = `translate3d(${curX.toFixed(1)}px, ${(curY + hoverBonusY).toFixed(1)}px, ${(curZ + hoverBonusZ).toFixed(1)}px) rotateY(${curRotY.toFixed(1)}deg) rotateZ(${curRotZ.toFixed(1)}deg)`;
+        // Giant background word
+        wordWrap.innerHTML = '';
+        if (state.prev && state.prev.index !== state.index) {
+          wordWrap.appendChild(makeWordRow(state.prev.index, true, dir, ms));
+        }
+        wordWrap.appendChild(makeWordRow(state.index, false, dir, ms));
 
-        const stackZIndex = stackLayer + 10;
-        const fanZIndex = 30 - absOffset * 2;
-        const nextZIndex = String(Math.round(stackZIndex + (fanZIndex - stackZIndex) * progress));
-        if (card.dataset.zIdx !== nextZIndex) {
-          card.dataset.zIdx = nextZIndex;
-          card.style.zIndex = nextZIndex;
+        // Center photo card
+        cardTilt.innerHTML = '';
+        if (state.prev && state.prev.index !== state.index) {
+          cardTilt.appendChild(makePhotoFrame(state.prev.index, true, dir, ms));
         }
-        if (card.dataset.opSet !== '1') {
-          card.dataset.opSet = '1';
-          card.style.opacity = '1';
+        cardTilt.appendChild(makePhotoFrame(state.index, false, dir, ms));
+
+        // Title, caption, slide counter
+        renderSwap(titleWrap, (i) => SLIDES[i].title, 0);
+        renderSwap(captionWrap, (i) => SLIDES[i].caption || '', 90);
+        renderSwap(countWrap, (i) => String(i + 1).padStart(2, '0'), 0);
+
+        if (liveEl) liveEl.textContent = `Slide ${state.index + 1} of ${n}: ${slide.title}`;
+      }
+
+      function countdown() {
+        if (state.timer) {
+          state.timer.cancel();
+          state.timer = null;
         }
+        if (!INTERVAL || reduced || !lineEl.animate) return;
+        const anim = lineEl.animate(
+          { transform: ['scaleX(0)', 'scaleX(1)'], transformOrigin: ['left', 'left'] },
+          { duration: INTERVAL * 1000, easing: 'linear', fill: 'forwards' }
+        );
+        if (state.paused) anim.pause();
+        anim.onfinish = () => go(state.index + 1);
+        state.timer = anim;
+      }
+
+      function go(to) {
+        if (state.busy || n < 2) return;
+        const next = ((to % n) + n) % n;
+        if (next === state.index) return;
+        const dir = to > state.index ? 1 : -1;
+        state.busy = true;
+
+        const t = state.timer;
+        const k = t && INTERVAL ? Math.min(1, Number(t.currentTime || 0) / (INTERVAL * 1000)) : 0;
+        if (t) t.cancel();
+        state.timer = null;
+        if (k > 0 && lineEl.animate) {
+          lineEl.animate(
+            { transform: [`scaleX(${k})`, 'scaleX(0)'], transformOrigin: ['right', 'right'] },
+            { duration: 600, easing: EASE }
+          );
+        }
+
+        state.prev = { index: state.index, dir };
+        state.index = next;
+        render();
+        setTimeout(() => {
+          state.busy = false;
+          countdown();
+        }, DURATION * 1000 + 150);
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => go(state.index - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => go(state.index + 1));
+
+      // Pointer tilt (auto-sleeps when idle or off-screen)
+      const aim = { x: 0, y: 0 };
+      const lean = { x: 0, y: 0 };
+      let raf = 0;
+      let visible = false;
+      let running = false;
+      let then = performance.now();
+
+      const tick = () => {
+        const now = performance.now();
+        const k = 1 - Math.pow(0.93, Math.min(0.1, (now - then) / 1000) * 60);
+        then = now;
+        if (!visible) {
+          running = false;
+          return;
+        }
+        lean.x += (aim.x - lean.x) * k;
+        lean.y += (aim.y - lean.y) * k;
+        if (Math.abs(aim.x - lean.x) + Math.abs(aim.y - lean.y) < 0.002) {
+          lean.x = aim.x;
+          lean.y = aim.y;
+          running = false;
+        } else {
+          raf = requestAnimationFrame(tick);
+        }
+        cardTilt.style.transform = `rotateX(${(-lean.y * 8).toFixed(3)}deg) rotateY(${(lean.x * 10).toFixed(3)}deg)`;
+      };
+
+      const wake = () => {
+        if (running || !visible || reduced) return;
+        running = true;
+        then = performance.now();
+        raf = requestAnimationFrame(tick);
+      };
+
+      const io = new IntersectionObserver((entries) => {
+        const isVis = entries[entries.length - 1].isIntersecting;
+        visible = isVis;
+        state.paused = !isVis;
+        if (isVis) {
+          if (state.timer) state.timer.play();
+          wake();
+        } else if (state.timer) {
+          state.timer.pause();
+        }
+      }, { threshold: 0.1 });
+      io.observe(host);
+
+      window.addEventListener('keydown', (e) => {
+        if (!visible) return;
+        if (e.key === 'ArrowRight') go(state.index + 1);
+        if (e.key === 'ArrowLeft') go(state.index - 1);
       });
-    }
+
+      let startPtr = null;
+      host.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const b = host.getBoundingClientRect();
+        aim.x = ((e.clientX - b.left) / b.width) * 2 - 1;
+        aim.y = ((e.clientY - b.top) / b.height) * 2 - 1;
+        wake();
+      });
+      host.addEventListener('pointerleave', () => {
+        aim.x = 0;
+        aim.y = 0;
+        wake();
+      });
+      host.addEventListener('pointerdown', (e) => {
+        startPtr = e.target.closest('button') ? null : { x: e.clientX, y: e.clientY };
+      });
+      host.addEventListener('pointerup', (e) => {
+        if (!startPtr) return;
+        const dx = e.clientX - startPtr.x;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - startPtr.y)) {
+          go(state.index + (dx < 0 ? 1 : -1));
+        }
+        startPtr = null;
+      });
+
+      render();
+      countdown();
+    })();
 
     // =========================================================================
     // 5. SECTION 3: 3D SCROLL TUNNEL (Pure GPU Compositor — 6 Rings × 4 Plates)
@@ -4320,11 +6165,27 @@
 
     const layerData = [];
 
+    const TUNNEL_TESTIMONIALS = [
+      { initials: 'DR', name: 'Daniel Ross', role: 'VP Wholesale · Coastal Skincare', badge: 'MAP Partner', color: '#0284c7', quote: '“My Seven Ocean maintained 100% MAP compliance across every Amazon USA listing while doubling our quarterly wholesale volume.”' },
+      { initials: 'SL', name: 'Sophia Lin', role: 'Brand Director · Seoul Beauty Co.', badge: 'Amazon USA', color: '#0891b2', quote: '“Their FBA replenishment discipline eliminated our stockouts during Q4 peak. Truly one of our most dependable US distributors.”' },
+      { initials: 'MK', name: 'Marcus Klein', role: 'Supply Chain Lead · Apex Wellness', badge: 'Wholesale', color: '#0369a1', quote: '“Clean POs, fast wire settlements, and zero gray-market leakage. Working with Huzaifa and the team is effortless.”' },
+      { initials: 'AP', name: 'Amina Patel', role: 'Founder · Pure Botanics Lab', badge: 'Direct Sourcing', color: '#0d9488', quote: '“Climate-controlled warehousing kept our sensitive serums in pristine condition from factory pallet to Amazon customer.”' },
+      { initials: 'JT', name: 'Jordan Taylor', role: 'E-Commerce Head · HydraCore', badge: 'FBA Ops', color: '#2563eb', quote: '“Buy Box stability jumped to 99% within sixty days of onboarding My Seven Ocean as our authorized marketplace partner.”' },
+      { initials: 'CH', name: 'Claire Hughes', role: 'National Buyer · Horizon Health', badge: 'B2B Supply', color: '#0284c7', quote: '“Every case pack arrives retail-ready with complete lot traceability and invoice transparency. Zero headaches.”' },
+      { initials: 'RM', name: 'Rafael Morales', role: 'Operations VP · Suncrest Care', badge: 'Logistics', color: '#0369a1', quote: '“24 to 48-hour dispatch and spotless FNSKU prep saved our internal warehouse team dozens of hours every single week.”' },
+      { initials: 'EW', name: 'Elena Brooks', role: 'Director · Lumina Cosmetics', badge: 'Brand Protection', color: '#0891b2', quote: '“They treat our brand equity like their own—polished content, strict pricing discipline, and transparent monthly sell-through.”' },
+      { initials: 'KN', name: 'Kevin Nguyen', role: 'Wholesale Manager · Pacific Goods', badge: 'Wholesale', color: '#0d9488', quote: '“Consistent reorders every month without last-minute surprises. Exactly the long-term distribution partner brands look for.”' },
+      { initials: 'NB', name: 'Nadia Bennett', role: 'Co-Founder · Verve Nutrition', badge: 'Amazon USA', color: '#2563eb', quote: '“Our Amazon USA storefront scaled 3x after handing wholesale fulfillment and catalog hygiene to My Seven Ocean LLC.”' },
+      { initials: 'OM', name: 'Omar Mansoor', role: 'Director · Prime Retail Group', badge: 'B2B Partner', color: '#0284c7', quote: '“Responsive communication, honest timelines, and 100% authentic manufacturer-direct stock on every single shipment.”' },
+      { initials: 'GR', name: 'Grace Reynolds', role: 'Head of Retail · VitaGlow US', badge: 'MAP Partner', color: '#0369a1', quote: '“Zero unauthorized seller issues and steady velocity growth. Easily our highest-rated wholesale distribution partner.”' }
+    ];
+
     function initSection3Tunnel() {
       tunnelEl.innerHTML = '';
       layerData.length = 0;
 
       const isMobile = window.innerWidth <= 768;
+      const isSmallPhone = window.innerWidth <= 480;
       const evenAnglesDeg = [-30, 30, 150, 210];
       const oddAnglesDeg  = [-56, 56, 124, 236];
 
@@ -4333,52 +6194,40 @@
         layerEl.className = 'layer';
 
         const angles = (i % 2 === 0) ? evenAnglesDeg : oddAnglesDeg;
-        const radiusX = isMobile ? 165 : ((i % 2 === 0) ? 405 : 355);
-        const radiusY = isMobile ? 155 : ((i % 2 === 0) ? 175 : 215);
-        const halfW = isMobile ? 75 : 95;
-        const halfH = isMobile ? 95 : 115;
+        const radiusX = isSmallPhone ? 120 : isMobile ? 165 : ((i % 2 === 0) ? 420 : 370);
+        const radiusY = isSmallPhone ? 140 : isMobile ? 155 : ((i % 2 === 0) ? 185 : 220);
+        const halfW = isMobile ? 89 : 124;
+        const halfH = isMobile ? 93 : 112;
 
         for (let j = 0; j < 4; j++) {
-          const itemIdx = (i * 4 + j) % SECTION3_PRODUCTS.length;
-          const product = SECTION3_PRODUCTS[itemIdx];
+          const itemIdx = (i * 4 + j) % TUNNEL_TESTIMONIALS.length;
+          const review = TUNNEL_TESTIMONIALS[itemIdx];
           const rad = (angles[j] * Math.PI) / 180;
           const itemX = Math.round(Math.cos(rad) * radiusX - halfW);
           const itemY = Math.round(Math.sin(rad) * radiusY - halfH);
 
           const itemEl = document.createElement('div');
-          itemEl.className = 'item';
+          itemEl.className = 'item tcard';
           itemEl.style.left = `${itemX}px`;
           itemEl.style.top = `${itemY}px`;
-          itemEl.style.setProperty('--tile-color', product.color);
+          itemEl.style.setProperty('--tile-color', review.color);
 
           itemEl.innerHTML = `
-            <div class="item-header">
-              <span class="item-tag">${product.tag}</span>
-              <span class="item-num">#${String(itemIdx + 1).padStart(2, '0')}</span>
+            <div class="tcard-top">
+              <span class="tcard-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="tcard-badge">${review.badge}</span>
             </div>
-            <div class="item-img-wrap">
-              <img src="${product.img}" alt="${product.name}" loading="lazy" decoding="async" draggable="false" />
-            </div>
-            <div class="item-footer">
-              <div class="item-name">${product.name}</div>
-              <div class="item-price-row">
-                <span>Authorized SKU</span>
-                <span class="item-price">${product.price}</span>
+            <p class="tcard-quote">${review.quote}</p>
+            <div class="tcard-author">
+              <div class="tcard-avatar">${review.initials}</div>
+              <div class="tcard-meta">
+                <div class="tcard-name">${review.name}</div>
+                <div class="tcard-role">${review.role}</div>
               </div>
             </div>
           `;
 
           itemEl.addEventListener('mouseenter', () => playWaterDrop(420 + itemIdx * 18));
-          itemEl.addEventListener('click', () => {
-            addToRitualBag({
-              id: `tunnel-${itemIdx + 1}`,
-              variant: product.name,
-              price: product.price,
-              priceNum: product.num,
-              image: product.img
-            }, itemEl);
-          });
-
           layerEl.appendChild(itemEl);
         }
 
@@ -4597,10 +6446,12 @@
       };
     }
 
-    buyNowBtn.addEventListener('click', () => {
-      if (activeIndex === null) return;
-      addToRitualBag(SECTION1_PRODUCTS[activeIndex], buyNowBtn);
-    });
+    if (buyNowBtn) {
+      buyNowBtn.addEventListener('click', () => {
+        if (activeIndex === null) return;
+        addToRitualBag(SECTION1_PRODUCTS[activeIndex], buyNowBtn);
+      });
+    }
 
     checkoutBtn.addEventListener('click', () => {
       if (Object.keys(cart).length === 0) return;
@@ -4982,11 +6833,184 @@
         });
       });
 
-      // --- SECTION C: FOOTER CASCADE (Safe reveal, visible by default)
-      gsap.from('.footer-col', {
-        y: 35, opacity: 0.7, duration: 0.8, stagger: 0.08, ease: 'power2.out',
-        scrollTrigger: { trigger: '#siteFooter', start: 'top 95%', once: true }
-      });
+      // --- SECTION C: FUZZY GAZE FOOTER (Cursor-tracking eyes, blink, wander & mist wordmark) ---
+      (function initFuzzyGazeFooter() {
+        const root = document.getElementById('siteFooter');
+        const art = document.getElementById('fgfArt');
+        const img = document.getElementById('fgfImg');
+        const word = document.getElementById('fgfWord');
+        const link = document.getElementById('fgfLogoLink');
+        const filter = document.getElementById('fgfMistFilter');
+        if (!root || !art || !img) return;
+
+        const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const eyes = [
+          { x: 0.4349, y: 0.5107, r: 0.0456 },
+          { x: 0.5641, y: 0.5107, r: 0.0456 }
+        ];
+        const GAZE = {
+          reach: (52 * Math.PI) / 180,
+          travel: 0.86,
+          falloff: 1.4,
+          pupil: 0.47,
+          lift: 0.1,
+          lid: 0.47,
+          lidOpen: 0.09,
+          lidDroop: 0.01,
+          ease: 0.11
+        };
+        const ease = (t) => t * t * (3 - 2 * t);
+        const gazeFor = (dx, dy, d) => {
+          const dist = Math.hypot(dx, dy);
+          if (dist < 0.001 || d <= 0) return { x: 0, y: 0 };
+          const m = 1 - Math.exp(-dist / (GAZE.falloff * d));
+          return { x: (dx / dist) * m, y: (dy / dist) * m };
+        };
+        const pupilPose = (gx, gy) => {
+          const length = Math.hypot(gx, gy);
+          const full = (GAZE.travel * 50) / GAZE.pupil;
+          const reach = length < 0.0001 ? 0 : (full * Math.sin(Math.min(1, length) * GAZE.reach)) / length;
+          const x = gx * reach;
+          const y = gy * reach * (gy < 0 ? GAZE.lift : 1);
+          const turned = Math.min(1, Math.hypot(x, y) / full);
+          return { x, y, angle: Math.atan2(y, x), squash: Math.sqrt(1 - turned * turned) };
+        };
+        const lidFor = (gy, blink) => {
+          const open = GAZE.lid - Math.min(1, Math.max(-1, gy)) * (gy > 0 ? GAZE.lidOpen : GAZE.lidDroop);
+          return open + (1.04 - open) * Math.min(1, Math.max(0, blink));
+        };
+        const blinkAt = (t) => {
+          if (t <= 0 || t >= 270) return 0;
+          if (t < 80) return ease(t / 80);
+          if (t < 120) return 1;
+          return 1 - ease((t - 120) / 150);
+        };
+
+        let eyesStarted = false;
+        const startEyes = () => {
+          if (eyesStarted) return;
+          eyesStarted = true;
+          art.setAttribute('data-ready', '');
+          if (reduced) return;
+
+          const eyeEls = Array.from(art.querySelectorAll('.fgf-eye'));
+          const pupils = eyeEls.map((el) => el.querySelector('.fgf-pupil'));
+          const look = eyeEls.map(() => ({ x: 0, y: 0.12 }));
+          const pointer = { x: 0, y: 0, at: -1e9 };
+          let wander = { x: 0, y: 0, until: 0 };
+          let blinkStart = performance.now() + 1400 + Math.random() * 2200;
+          let onScreen = false;
+          let raf = 0;
+          let last = performance.now();
+
+          const onMove = (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.at = performance.now();
+          };
+          const wake = () => {
+            if (onScreen && !document.hidden && !raf) {
+              last = performance.now();
+              raf = requestAnimationFrame(frame);
+            }
+          };
+          function frame(now) {
+            raf = 0;
+            if (!onScreen || document.hidden) return;
+            const dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            const box = art.getBoundingClientRect();
+            const idle = now - pointer.at > 2600;
+            if (idle && now > wander.until) {
+              wander = {
+                x: (Math.random() - 0.5) * box.width * 0.9,
+                y: (Math.random() - 0.35) * box.height * 0.5,
+                until: now + 1300 + Math.random() * 2200
+              };
+            }
+            if (now - blinkStart > 270) blinkStart = now + 2400 + Math.random() * 3800;
+            const blink = blinkAt(now - blinkStart);
+            const k = 1 - Math.exp(-dt / GAZE.ease);
+            for (let i = 0; i < eyeEls.length; i++) {
+              const eye = eyes[i];
+              if (!eye) continue;
+              const cx = box.left + eye.x * box.width;
+              const cy = box.top + eye.y * box.height;
+              const want = gazeFor(
+                (idle ? cx + wander.x : pointer.x) - cx,
+                (idle ? cy + wander.y : pointer.y) - cy,
+                eye.r * 2 * box.width
+              );
+              const s = look[i];
+              s.x += (want.x - s.x) * k;
+              s.y += (want.y - s.y) * k;
+              const p = pupilPose(s.x, s.y);
+              pupils[i].style.transform =
+                'translate(' + p.x.toFixed(2) + '%,' + p.y.toFixed(2) + '%) rotate(' + p.angle.toFixed(3) + 'rad) scaleX(' + p.squash.toFixed(3) + ')';
+              eyeEls[i].style.setProperty('--fgf-lid', (lidFor(s.y, blink) * 100).toFixed(2) + '%');
+            }
+            raf = requestAnimationFrame(frame);
+          }
+          const io = new IntersectionObserver((entries) => {
+            onScreen = entries[entries.length - 1].isIntersecting;
+            wake();
+          });
+          io.observe(root);
+          window.addEventListener('pointermove', onMove, { passive: true });
+          window.addEventListener('pointerdown', onMove, { passive: true });
+          document.addEventListener('visibilitychange', wake);
+        };
+
+        if (img.complete && img.naturalWidth > 0) startEyes();
+        else img.addEventListener('load', startEyes, { once: true });
+
+        // Mist wordmark dissolve on hover / focus
+        if (word && link && filter && !reduced) {
+          const push = filter.querySelector('feDisplacementMap');
+          const blur = filter.querySelector('feGaussianBlur');
+          const mix = filter.querySelector('feComposite');
+          const MIST = { rise: 500, hold: 1300, fall: 600 };
+          let amount = 0;
+          let goal = 0;
+          let holdUntil = 0;
+          let raf = 0;
+          let last = 0;
+
+          const paint = () => {
+            if (amount <= 0.001) {
+              word.style.filter = '';
+              word.style.opacity = '';
+              return;
+            }
+            const a = ease(Math.min(1, Math.max(0, amount)));
+            const unit = (parseFloat(getComputedStyle(word).fontSize) || 66) / 76;
+            push.setAttribute('scale', (24 * a * unit).toFixed(2));
+            blur.setAttribute('stdDeviation', (4.4 * a * unit).toFixed(2));
+            mix.setAttribute('k1', (1.6 * a).toFixed(3));
+            mix.setAttribute('k2', (1 - 0.96 * a).toFixed(3));
+            word.style.filter = 'url(#fgfMistFilter)';
+            word.style.opacity = (1 - 0.5 * a).toFixed(3);
+          };
+          const frame = (now) => {
+            const dt = Math.min(50, now - last);
+            last = now;
+            if (goal === 1 && amount >= 1 && now >= holdUntil) goal = 0;
+            amount = goal === 1 ? Math.min(1, amount + dt / MIST.rise) : Math.max(0, amount - dt / MIST.fall);
+            paint();
+            raf = amount > 0 || goal === 1 ? requestAnimationFrame(frame) : 0;
+          };
+          const startMist = () => {
+            goal = 1;
+            holdUntil = performance.now() + MIST.hold;
+            if (!raf) {
+              last = performance.now();
+              raf = requestAnimationFrame(frame);
+            }
+          };
+          link.addEventListener('pointerenter', startMist);
+          link.addEventListener('focus', startMist);
+        }
+      })();
 
       // --- SECTION D: NAVBAR ACTIVE HIGHLIGHT & UNSTUCK SMOOTH SCROLL ---
       document.querySelectorAll('.nav-link[data-nav]').forEach(link => {
