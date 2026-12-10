@@ -2722,6 +2722,344 @@
     }
 
     /* ============================================================
+       HOMEPAGE ANIMATED SPLIT CONTACT SECTION (#sectionContact)
+       ============================================================ */
+    .hc-section {
+      position: relative;
+      z-index: 28;
+      width: 100%;
+      padding: clamp(72px, 8vw, 120px) clamp(16px, 3vw, 40px);
+      background:
+        radial-gradient(920px circle at 16% 18%, rgba(56, 189, 248, 0.22), transparent 58%),
+        radial-gradient(860px circle at 84% 82%, rgba(2, 132, 199, 0.20), transparent 60%),
+        linear-gradient(155deg, #092033 0%, #0b2940 50%, #071928 100%);
+      overflow: hidden;
+    }
+
+    .hc-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hc-card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.98fr;
+      min-height: 620px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #071826;
+      box-shadow:
+        0 38px 90px -24px rgba(2, 10, 18, 0.72),
+        0 0 0 1px rgba(125, 211, 252, 0.16);
+      will-change: transform, opacity;
+    }
+
+    .hc-left {
+      position: relative;
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      border-radius: 24px;
+      background:
+        radial-gradient(120% 70% at 15% 0%, #38bdf8 0%, #7dd3fc 26%, #d9f3ff 56%, #f4fbff 80%, #ffffff 100%);
+      color: #072438;
+      text-align: left;
+    }
+
+    .hc-left-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hc-rep {
+      max-width: 285px;
+    }
+
+    .hc-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #072438 0%, #0284c7 100%);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(7, 36, 56, 0.24), 0 0 0 3px rgba(255, 255, 255, 0.72);
+      margin-bottom: 14px;
+    }
+
+    .hc-rep-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #072438;
+      margin-bottom: 4px;
+    }
+
+    .hc-rep-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(7, 36, 56, 0.78);
+      font-weight: 500;
+    }
+
+    .hc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #071c2b;
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.25s var(--ease-water), background 0.25s ease, color 0.25s ease;
+    }
+
+    .hc-pill:hover {
+      background: #0b2a40;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .hc-headline {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.3rem, 4.5vw, 3.9rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: #072438;
+      margin-top: auto;
+    }
+
+    .hc-headline span {
+      display: block;
+      color: #5b7990;
+      font-weight: 600;
+    }
+
+    .hc-left-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    .hc-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hc-social {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #071c2b;
+      color: #f0faff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-water), background 0.25s ease;
+    }
+
+    .hc-social:hover {
+      background: #0284c7;
+      transform: translateY(-2px);
+    }
+
+    .hc-social svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .hc-hours {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3f6078;
+    }
+
+    .hc-right {
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #f0faff;
+      background: #071826;
+      text-align: left;
+    }
+
+    .hc-form-title {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      color: #f4fbff;
+    }
+
+    .hc-form-title .muted {
+      display: block;
+      color: #6b889f;
+      font-weight: 500;
+    }
+
+    .hc-chip-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #8aa7be;
+      margin-bottom: 11px;
+      display: block;
+    }
+
+    .hc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .hc-chip {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: transparent;
+      color: #d8effc;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .hc-chip:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .hc-chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .hc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hc-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(148, 184, 210, 0.28);
+      padding: 10px 2px;
+      color: #f4fbff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .hc-input::placeholder {
+      color: #6f8da4;
+    }
+
+    .hc-input:focus {
+      border-bottom-color: #38bdf8;
+    }
+
+    textarea.hc-input {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .hc-submit {
+      margin-top: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 100%);
+      color: #061c2c;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-water), box-shadow 0.25s ease;
+    }
+
+    .hc-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.32);
+    }
+
+    .hc-status {
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    @media (max-width: 960px) {
+      .hc-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .hc-left {
+        border-radius: 22px 22px 18px 18px;
+        gap: 26px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hc-section {
+        padding: 56px 14px;
+      }
+      .hc-card {
+        border-radius: 20px;
+      }
+      .hc-left,
+      .hc-right {
+        padding: 24px 18px;
+      }
+      .hc-pills {
+        width: 100%;
+      }
+      .hc-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .hc-headline {
+        font-size: clamp(2rem, 8.8vw, 2.7rem);
+      }
+    }
+
+    /* ============================================================
        FUZZY GAZE OCEAN FOOTER (MY SEVEN OCEAN THEME & DETAILS)
        ============================================================ */
     .fgf-root {
@@ -4152,7 +4490,7 @@
       <a href="#sectionGalleryTrigger" class="nav-link" data-nav="sectionGalleryTrigger">Catalog</a>
       <a href="#sectionTestimonials" class="nav-link" data-nav="sectionTestimonials">Partners</a>
       <a href="about.html" class="nav-link">About Us</a>
-      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="#sectionContact" class="nav-link" data-nav="sectionContact">Contact</a>
       <a href="#sectionFaq" class="nav-link" data-nav="sectionFaq">FAQs</a>
     </nav>
 
@@ -4469,6 +4807,77 @@
   </section>
 
   <!-- ============================================================
+       CONTACT SECTION (ANIMATED SPLIT OCEAN CARD ON HOMEPAGE)
+       ============================================================ -->
+  <section class="hc-section" id="sectionContact" aria-label="Contact My Seven Ocean LLC">
+    <div class="hc-shell">
+      <div class="hc-card" id="hcCard">
+        <div class="hc-left">
+          <div class="hc-left-top hc-anim">
+            <div class="hc-rep">
+              <div class="hc-avatar" aria-hidden="true">H</div>
+              <div class="hc-rep-name">Huzaifa &mdash;</div>
+              <p class="hc-rep-desc">
+                Wholesale &amp; Brand Coordinator, guiding direct brand onboarding, MAP compliance, and Amazon USA distribution.
+              </p>
+            </div>
+            <div class="hc-pills">
+              <a class="hc-pill" href="mailto:info@mysevenoceanllc.com">info@mysevenoceanllc.com</a>
+              <button type="button" class="hc-pill" id="hcFocusBtn">Send Message</button>
+            </div>
+          </div>
+
+          <h2 class="hc-headline hc-anim">
+            Every brand
+            <span>scales with a partner.</span>
+          </h2>
+
+          <div class="hc-left-bottom hc-anim">
+            <div class="hc-socials">
+              <a href="https://www.amazon.com/s?me=A17NYJWJHAVEDT&marketplaceID=ATVPDKIKX0DER" target="_blank" rel="noopener noreferrer" class="hc-social" aria-label="Amazon Storefront" title="Amazon Storefront">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+              </a>
+              <a href="mailto:info@mysevenoceanllc.com" class="hc-social" aria-label="Email My Seven Ocean" title="Email Us">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </a>
+              <a href="about.html" class="hc-social" aria-label="About My Seven Ocean" title="About Us">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+              </a>
+            </div>
+            <span class="hc-hours">Mon &ndash; Sat, 10am &ndash; 7pm EST &bull; USA Wholesale</span>
+          </div>
+        </div>
+
+        <div class="hc-right">
+          <h3 class="hc-form-title hc-anim">
+            <span class="muted">What services</span>
+            we can support you with?
+          </h3>
+
+          <span class="hc-chip-lbl hc-anim">I'm interested in</span>
+          <div class="hc-chips hc-anim" id="hcChips" role="group" aria-label="Services">
+            <button type="button" class="hc-chip active" data-service="Amazon USA FBA">Amazon USA FBA</button>
+            <button type="button" class="hc-chip" data-service="Wholesale B2B">Wholesale B2B</button>
+            <button type="button" class="hc-chip" data-service="Direct Sourcing">Direct Sourcing</button>
+            <button type="button" class="hc-chip" data-service="MAP Compliance">MAP Compliance</button>
+            <button type="button" class="hc-chip" data-service="US Warehousing">US Warehousing</button>
+            <button type="button" class="hc-chip" data-service="Other">Other</button>
+          </div>
+
+          <form class="hc-form hc-anim" id="hcForm">
+            <input type="text" class="hc-input" id="hcName" placeholder="Your Name" required autocomplete="name" />
+            <input type="email" class="hc-input" id="hcEmail" placeholder="Work E-mail" required autocomplete="email" />
+            <input type="text" class="hc-input" id="hcPhone" placeholder="Phone / Brand Name" autocomplete="tel" />
+            <textarea class="hc-input" id="hcMsg" placeholder="Tell us about your brand, catalog, or wholesale inquiry..."></textarea>
+            <button type="submit" class="hc-submit">Submit Inquiry</button>
+            <div class="hc-status" id="hcStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
        FOOTER: FUZZY GAZE OCEAN FOOTER (MY SEVEN OCEAN LLC)
        ============================================================ -->
   <footer
@@ -4560,7 +4969,7 @@
               <li><a class="fgf-link" href="mailto:info@mysevenoceanllc.com">Rep: Huzaifa</a></li>
               <li><a class="fgf-link" href="mailto:info@mysevenoceanllc.com">Mon–Sat 10–7 EST</a></li>
               <li><a class="fgf-link" href="https://www.amazon.com/s?me=A17NYJWJHAVEDT&marketplaceID=ATVPDKIKX0DER" target="_blank" rel="noopener noreferrer">Amazon Store</a></li>
-              <li><a class="fgf-link" href="contact.html">Contact Us</a></li>
+              <li><a class="fgf-link" href="#sectionContact">Contact Us</a></li>
             </ul>
           </div>
         </nav>
@@ -6833,6 +7242,73 @@
           }
         });
       });
+
+      // --- SECTION B2: HOMEPAGE CONTACT INTRO ANIMATION & FORM ---
+      (function initHomeContact() {
+        const section = document.getElementById('sectionContact');
+        const card = document.getElementById('hcCard');
+        const chips = Array.from(document.querySelectorAll('#hcChips .hc-chip'));
+        const form = document.getElementById('hcForm');
+        const statusEl = document.getElementById('hcStatus');
+        const focusBtn = document.getElementById('hcFocusBtn');
+        const nameInput = document.getElementById('hcName');
+        if (!section || !card) return;
+
+        if (typeof gsap !== 'undefined') {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 78%',
+              once: true
+            }
+          });
+          tl.from(card, {
+            y: 70,
+            scale: 0.95,
+            opacity: 0,
+            duration: 0.95,
+            ease: 'power3.out'
+          }).from('#sectionContact .hc-anim', {
+            y: 28,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power2.out'
+          }, '-=0.55');
+        }
+
+        chips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            chip.classList.toggle('active');
+            if (typeof playWaterDrop === 'function') playWaterDrop(520);
+          });
+        });
+
+        if (focusBtn && nameInput) {
+          focusBtn.addEventListener('click', () => {
+            nameInput.focus();
+            nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        }
+
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const selected = chips.filter((c) => c.classList.contains('active')).map((c) => c.dataset.service);
+            const name = (document.getElementById('hcName').value || '').trim();
+            const email = (document.getElementById('hcEmail').value || '').trim();
+            const phone = (document.getElementById('hcPhone').value || '').trim();
+            const msg = (document.getElementById('hcMsg').value || '').trim();
+            const subject = encodeURIComponent(`Wholesale & Brand Inquiry — ${name || 'My Seven Ocean Partner'}`);
+            const body = encodeURIComponent(
+              `Name: ${name}\nEmail: ${email}\nPhone / Brand: ${phone || 'N/A'}\nServices: ${selected.length ? selected.join(', ') : 'General Inquiry'}\n\nMessage:\n${msg || 'Please share wholesale onboarding details.'}`
+            );
+            if (typeof playWaterDrop === 'function') playWaterDrop(740);
+            statusEl.textContent = 'Opening your email client to send directly to info@mysevenoceanllc.com...';
+            window.location.href = `mailto:info@mysevenoceanllc.com?subject=${subject}&body=${body}`;
+          });
+        }
+      })();
 
       // --- SECTION C: FUZZY GAZE FOOTER (Cursor-tracking eyes, blink, wander & mist wordmark) ---
       (function initFuzzyGazeFooter() {
